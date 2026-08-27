@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ARMY Community — Home of ARMYs</title>
+<meta name="description" content="An exclusive community and chat platform for BTS ARMYs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#F5F2FA; --bg-elev:#FFFFFF; --bg-soft:#EDE7F8;
+  --ink:#1A1025; --ink-soft:#5B5170; --ink-faint:#8E84A3;
+  --line:#E1D9F2;
+  --primary:#6E4CB0; --primary-dk:#4F3583; --primary-lt:#8F6FD1;
+  --gold:#D9A438; --gold-lt:#F0D089;
+  --wave:#C9B8E8;
+  --danger:#C24A4A; --danger-bg:#FBE9E9;
+  --success:#3E8E5A; --success-bg:#E6F5EC;
+  --radius:16px; --radius-sm:10px; --radius-lg:24px;
+  --shadow:0 4px 24px rgba(45,20,80,.08);
+  --shadow-lg:0 12px 40px rgba(45,20,80,.16);
+  --font-display:'Fraunces',serif; --font-body:'Inter',sans-serif;
+}
+html.dark{
+  --bg:#140D1E; --bg-elev:#1E1530; --bg-soft:#241A38;
+  --ink:#F3EFFA; --ink-soft:#C6BAE0; --ink-faint:#8B7FA8;
+  --line:#33254D;
+  --primary:#9B7BE0; --primary-dk:#7C5CC7; --primary-lt:#B39CEA;
+  --gold:#E8C468; --gold-lt:#F3DA9C;
+  --wave:#4F3B7A;
+  --danger:#E27171; --danger-bg:#3A1E20;
+  --success:#67C48B; --success-bg:#17301F;
+  --shadow:0 4px 24px rgba(0,0,0,.35);
+  --shadow-lg:0 16px 48px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:var(--font-body); background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; transition:background .25s,color .25s;}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:700; letter-spacing:-.01em;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer;}
+input,textarea,select{font-family:inherit;}
+::selection{background:var(--primary); color:#fff;}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px;}
+img{max-width:100%; display:block;}
+.hidden{display:none !important;}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.001ms !important; transition-duration:.001ms !important;}}
+
+/* ============ SCROLLBAR ============ */
+::-webkit-scrollbar{width:8px; height:8px;}
+::-webkit-scrollbar-thumb{background:var(--line); border-radius:8px;}
+::-webkit-scrollbar-track{background:transparent;}
+
+/* ============ UTIL ============ */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 20px; border-radius:100px; border:none; font-weight:700; font-size:14.5px; transition:transform .15s, box-shadow .15s, background .15s, opacity .15s;}
+.btn:active{transform:scale(.97);}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dk)); color:#fff; box-shadow:0 6px 20px rgba(110,76,176,.35);}
+.btn-primary:hover{box-shadow:0 8px 26px rgba(110,76,176,.5);}
+.btn-secondary{background:var(--bg-soft); color:var(--ink);}
+.btn-secondary:hover{background:var(--line);}
+.btn-ghost{background:transparent; color:var(--ink-soft);}
+.btn-ghost:hover{background:var(--bg-soft); color:var(--ink);}
+.btn-danger{background:var(--danger-bg); color:var(--danger);}
+.btn-gold{background:linear-gradient(135deg,var(--gold-lt),var(--gold)); color:#3A2A05;}
+.btn-block{width:100%;}
+.btn-sm{padding:8px 14px; font-size:13px;}
+.btn:disabled{opacity:.5; cursor:not-allowed; transform:none;}
+.card{background:var(--bg-elev); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);}
+.badge{display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:800; padding:3px 9px; border-radius:100px; letter-spacing:.02em; white-space:nowrap;}
+.badge-admin{background:linear-gradient(135deg,#7C5CC7,#4F3583); color:#fff;}
+.badge-mod{background:var(--success-bg); color:var(--success);}
+.badge-creator{background:linear-gradient(135deg,var(--gold-lt),var(--gold)); color:#3A2A05;}
+.badge-verified{background:#DCEBFB; color:#2A6FB0;}
+.badge-helpful{background:#FBE6F2; color:#B0397E;}
+html.dark .badge-verified{background:#1B3348; color:#7EBBEE;}
+html.dark .badge-helpful{background:#3A1F2E; color:#E88AC1;}
+.avatar{border-radius:50%; object-fit:cover; background:var(--bg-soft); display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--primary); flex-shrink:0; overflow:hidden;}
+.input-field{width:100%; padding:13px 16px; border-radius:var(--radius-sm); border:1.5px solid var(--line); background:var(--bg); color:var(--ink); font-size:14.5px; transition:border-color .15s;}
+.input-field:focus{border-color:var(--primary);}
+.field-label{font-size:13px; font-weight:700; color:var(--ink-soft); margin-bottom:6px; display:block;}
+.field-group{margin-bottom:16px;}
+.toast-wrap{position:fixed; top:16px; right:16px; z-index:9999; display:flex; flex-direction:column; gap:10px; max-width:min(360px, calc(100vw - 32px));}
+.toast{background:var(--bg-elev); border:1px solid var(--line); border-radius:var(--radius-sm); padding:13px 16px; box-shadow:var(--shadow-lg); font-size:13.5px; display:flex; gap:10px; align-items:flex-start; animation:slideIn .25s ease;}
+.toast.success{border-left:4px solid var(--success);}
+.toast.error{border-left:4px solid var(--danger);}
+.toast.info{border-left:4px solid var(--primary);}
+@keyframes slideIn{from{opacity:0; transform:translateX(20px);} to{opacity:1; transform:translateX(0);}}
+@keyframes fadeUp{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+.fade-up{animation:fadeUp .35s ease both;}
+.modal-overlay{position:fixed; inset:0; background:rgba(20,10,30,.55); backdrop-filter:blur(3px); z-index:1000; display:flex; align-items:center; justify-content:center; padding:16px; animation:fadeUp .2s ease;}
+.modal{background:var(--bg-elev); border-radius:var(--radius-lg); max-width:440px; width:100%; max-height:88vh; overflow-y:auto; box-shadow:var(--shadow-lg); padding:26px;}
+.modal-lg{max-width:640px;}
+.empty-state{text-align:center; padding:50px 20px; color:var(--ink-faint);}
+.pill-tabs{display:flex; gap:6px; overflow-x:auto; padding-bottom:2px;}
+.pill-tab{padding:8px 16px; border-radius:100px; font-size:13.5px; font-weight:700; background:var(--bg-soft); color:var(--ink-soft); white-space:nowrap; border:none; flex-shrink:0;}
+.pill-tab.active{background:var(--primary); color:#fff;}
+
+/* ============ APP SHELL ============ */
+#app{display:none; min-height:100vh;}
+.shell{display:flex; min-height:100vh;}
+
+/* Sidebar (desktop) */
+.sidebar{width:248px; flex-shrink:0; background:var(--bg-elev); border-right:1px solid var(--line); padding:22px 16px; display:flex; flex-direction:column; position:sticky; top:0; height:100vh;}
+.brand{display:flex; align-items:center; gap:10px; padding:6px 8px 22px; font-family:var(--font-display); font-weight:800; font-size:19px;}
+.brand-mark{width:36px; height:36px; border-radius:11px; background:linear-gradient(135deg,var(--primary-lt),var(--primary-dk)); display:flex; align-items:center; justify-content:center; color:#fff; font-size:18px; box-shadow:0 4px 14px rgba(110,76,176,.4);}
+.nav-item{display:flex; align-items:center; gap:13px; padding:11px 12px; border-radius:12px; color:var(--ink-soft); font-weight:600; font-size:14.5px; margin-bottom:2px; position:relative; transition:background .15s,color .15s;}
+.nav-item:hover{background:var(--bg-soft);}
+.nav-item.active{background:var(--bg-soft); color:var(--primary);}
+.nav-item .ico{width:20px; text-align:center; font-size:17px;}
+.nav-dot{position:absolute; right:10px; background:var(--danger); color:#fff; font-size:10px; font-weight:800; border-radius:100px; padding:1px 6px; min-width:16px; text-align:center;}
+.sidebar-foot{margin-top:auto; padding-top:14px; border-top:1px solid var(--line);}
+.mini-profile{display:flex; align-items:center; gap:10px; padding:8px; border-radius:12px;}
+.mini-profile:hover{background:var(--bg-soft);}
+
+/* Main column */
+.main-col{flex:1; min-width:0; display:flex; flex-direction:column;}
+.topbar{position:sticky; top:0; z-index:40; background:var(--bg); backdrop-filter:blur(10px); background:color-mix(in srgb, var(--bg) 88%, transparent); border-bottom:1px solid var(--line); padding:14px 24px; display:flex; align-items:center; gap:14px;}
+.topbar h2{font-size:19px;}
+.search-box{flex:1; max-width:380px; position:relative;}
+.search-box input{width:100%; padding:10px 14px 10px 38px; border-radius:100px; border:1.5px solid var(--line); background:var(--bg-soft); font-size:14px;}
+.search-box .ico{position:absolute; left:13px; top:50%; transform:translateY(-50%); opacity:.5; font-size:14px;}
+.icon-btn{width:38px; height:38px; border-radius:100px; background:var(--bg-soft); border:none; display:flex; align-items:center; justify-content:center; font-size:16px; color:var(--ink-soft); position:relative; flex-shrink:0;}
+.icon-btn:hover{background:var(--line);}
+.page-content{padding:26px; max-width:1180px; width:100%; margin:0 auto; flex:1;}
+
+/* Mobile bottom nav */
+.mobile-nav{display:none; position:fixed; bottom:0; left:0; right:0; background:var(--bg-elev); border-top:1px solid var(--line); z-index:50; padding:6px 4px calc(6px + env(safe-area-inset-bottom));}
+.mobile-nav-inner{display:flex; justify-content:space-around;}
+.mobile-nav-item{display:flex; flex-direction:column; align-items:center; gap:2px; padding:7px 10px; border-radius:10px; color:var(--ink-faint); font-size:10.5px; font-weight:700; position:relative;}
+.mobile-nav-item.active{color:var(--primary);}
+.mobile-nav-item .ico{font-size:19px;}
+.mn-dot{position:absolute; top:2px; right:6px; width:8px; height:8px; border-radius:50%; background:var(--danger);}
+
+@media (max-width:900px){
+  .sidebar{display:none;}
+  .mobile-nav{display:block;}
+  .page-content{padding:16px 14px 90px;}
+  body{padding-bottom:0;}
+  .topbar{padding:12px 14px;}
+}
+
+/* ============ AUTH SCREEN ============ */
+#auth-screen{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; position:relative; overflow:hidden;}
+.auth-bg{position:absolute; inset:0; background:
+  radial-gradient(ellipse 700px 500px at 15% 10%, rgba(110,76,176,.35), transparent 60%),
+  radial-gradient(ellipse 600px 500px at 90% 90%, rgba(217,164,56,.18), transparent 60%),
+  var(--bg);
+  z-index:-2;}
+.wave-divider{position:absolute; bottom:0; left:0; width:100%; z-index:-1; opacity:.5;}
+.auth-card{width:100%; max-width:420px; position:relative; z-index:1;}
+.auth-logo{text-align:center; margin-bottom:26px;}
+.auth-logo .brand-mark{margin:0 auto 12px; width:52px; height:52px; border-radius:15px; font-size:24px;}
+.auth-logo h1{font-size:26px;}
+.auth-logo p{color:var(--ink-soft); font-size:13.5px; margin-top:4px;}
+.auth-tabs{display:flex; background:var(--bg-soft); border-radius:100px; padding:4px; margin-bottom:22px;}
+.auth-tab{flex:1; text-align:center; padding:10px; border-radius:100px; font-weight:700; font-size:13.5px; color:var(--ink-soft); border:none; background:transparent;}
+.auth-tab.active{background:var(--bg-elev); color:var(--primary); box-shadow:var(--shadow);}
+.auth-panel{padding:28px 26px;}
+.divider-or{display:flex; align-items:center; gap:10px; margin:18px 0; color:var(--ink-faint); font-size:12px; font-weight:700;}
+.divider-or::before,.divider-or::after{content:""; flex:1; height:1px; background:var(--line);}
+.small-link{font-size:13px; color:var(--primary); font-weight:700;}
+.demo-hint{background:var(--bg-soft); border-radius:10px; padding:10px 12px; font-size:12px; color:var(--ink-soft); margin-top:14px; line-height:1.6;}
+
+/* ============ HOME/EXPLORE ============ */
+.hero-panel{border-radius:var(--radius-lg); padding:36px 32px; margin-bottom:26px; position:relative; overflow:hidden; background:linear-gradient(120deg,var(--primary-dk),var(--primary) 60%,#8F6FD1); color:#fff;}
+.hero-panel::after{content:""; position:absolute; right:-40px; bottom:-60px; width:260px; height:260px; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);}
+.hero-panel h1{font-size:clamp(24px,4vw,34px); color:#fff; margin-bottom:8px; position:relative;}
+.hero-panel p{color:rgba(255,255,255,.85); font-size:14.5px; max-width:480px; position:relative;}
+.hero-stats{display:flex; gap:24px; margin-top:20px; position:relative; flex-wrap:wrap;}
+.hero-stat b{font-size:20px; display:block; font-family:var(--font-display);}
+.hero-stat span{font-size:12px; color:rgba(255,255,255,.75);}
+
+.section-head{display:flex; align-items:center; justify-content:space-between; margin:30px 0 14px;}
+.section-head h3{font-size:18px;}
+.section-head .see-all{font-size:13px; font-weight:700; color:var(--primary);}
+
+.grid-communities{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px;}
+.community-card{padding:0; overflow:hidden; transition:transform .18s, box-shadow .18s; cursor:pointer;}
+.community-card:hover{transform:translateY(-3px); box-shadow:var(--shadow-lg);}
+.cc-banner{height:78px; position:relative;}
+.cc-body{padding:14px 16px 16px;}
+.cc-icon{width:46px; height:46px; border-radius:14px; font-size:20px; margin-top:-32px; border:3px solid var(--bg-elev); box-shadow:var(--shadow);}
+.cc-body h4{font-size:15px; margin-top:10px;}
+.cc-cat{font-size:11px; color:var(--primary); font-weight:700; text-transform:uppercase; letter-spacing:.03em; margin-top:2px;}
+.cc-desc{font-size:12.5px; color:var(--ink-soft); margin-top:6px; line-height:1.5; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+.cc-meta{display:flex; align-items:center; justify-content:space-between; margin-top:12px; font-size:12px; color:var(--ink-faint);}
+
+.list-row{display:flex; gap:12px; align-items:center; padding:12px; border-radius:12px;}
+.list-row:hover{background:var(--bg-soft);}
+
+/* ============ COMMUNITY DETAIL / CHAT ============ */
+.comm-header{border-radius:var(--radius-lg); overflow:hidden; margin-bottom:0;}
+.comm-banner{height:130px; position:relative; display:flex; align-items:flex-end; padding:16px 20px;}
+.comm-banner-overlay{position:absolute; inset:0; background:linear-gradient(0deg,rgba(0,0,0,.45),transparent 60%);}
+.comm-header-info{display:flex; gap:14px; align-items:flex-end; position:relative; width:100%;}
+.comm-header-info .cc-icon{width:64px; height:64px; font-size:26px; margin-top:0;}
+.comm-header-info h2{color:#fff; font-size:22px;}
+.comm-header-info .comm-cat-pill{color:rgba(255,255,255,.85); font-size:12.5px; font-weight:700;}
+.comm-body-panel{padding:18px 20px; background:var(--bg-elev); border:1px solid var(--line); border-top:none; border-radius:0 0 var(--radius-lg) var(--radius-lg); margin-bottom:20px;}
+.comm-tab-row{display:flex; gap:8px; border-bottom:1px solid var(--line); margin-bottom:4px; overflow-x:auto;}
+.comm-tab{padding:10px 4px; margin-right:18px; font-weight:700; font-size:13.5px; color:var(--ink-faint); border-bottom:2px solid transparent; white-space:nowrap;}
+.comm-tab.active{color:var(--primary); border-color:var(--primary);}
+
+.chat-shell{display:flex; gap:16px; align-items:flex-start;}
+.chat-main{flex:1; min-width:0; display:flex; flex-direction:column; height:calc(100vh - 250px); min-height:420px;}
+.chat-scroll{flex:1; overflow-y:auto; padding:16px 4px; display:flex; flex-direction:column; gap:2px;}
+.chat-side{width:230px; flex-shrink:0;}
+@media (max-width:900px){.chat-side{display:none;} .chat-main{height:calc(100vh - 300px);}}
+
+.msg-row{display:flex; gap:10px; padding:7px 6px; border-radius:10px; position:relative;}
+.msg-row:hover{background:var(--bg-soft);}
+.msg-row:hover .msg-actions{opacity:1;}
+.msg-row .avatar{width:34px; height:34px; font-size:13px; margin-top:2px;}
+.msg-content{flex:1; min-width:0;}
+.msg-head{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap;}
+.msg-name{font-weight:800; font-size:13.5px;}
+.msg-time{font-size:11px; color:var(--ink-faint);}
+.msg-text{font-size:14px; line-height:1.5; margin-top:1px; word-wrap:break-word; white-space:pre-wrap;}
+.msg-text .mention{color:var(--primary); font-weight:700;}
+.msg-reply-ref{font-size:12px; color:var(--ink-faint); background:var(--bg-soft); border-left:2px solid var(--primary); padding:4px 8px; border-radius:6px; margin-bottom:4px; display:flex; gap:5px;}
+.msg-img{max-width:220px; border-radius:12px; margin-top:6px; border:1px solid var(--line);}
+.msg-actions{position:absolute; top:-14px; right:8px; background:var(--bg-elev); border:1px solid var(--line); border-radius:100px; box-shadow:var(--shadow); display:flex; opacity:0; transition:opacity .15s; z-index:5;}
+.msg-actions button{padding:6px 9px; font-size:13px; background:transparent; border:none; color:var(--ink-soft); border-radius:100px;}
+.msg-actions button:hover{background:var(--bg-soft); color:var(--primary);}
+.msg-reactions{display:flex; gap:4px; margin-top:5px; flex-wrap:wrap;}
+.reaction-chip{background:var(--bg-soft); border:1px solid var(--line); border-radius:100px; padding:2px 8px; font-size:12px; display:flex; gap:4px; align-items:center;}
+.reaction-chip.mine{background:var(--primary); color:#fff; border-color:var(--primary);}
+.msg-edited{font-size:10.5px; color:var(--ink-faint); font-style:italic;}
+.system-msg{text-align:center; font-size:12px; color:var(--ink-faint); padding:10px 0;}
+.pinned-strip{background:var(--gold-lt); color:#3A2A05; font-size:12.5px; padding:8px 14px; border-radius:10px; margin-bottom:8px; display:flex; gap:8px; align-items:center;}
+html.dark .pinned-strip{background:#3A2E10; color:var(--gold-lt);}
+
+.chat-input-bar{border-top:1px solid var(--line); padding-top:10px; margin-top:6px;}
+.reply-preview{background:var(--bg-soft); border-radius:10px; padding:8px 12px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; font-size:12.5px;}
+.chat-input-row{display:flex; gap:8px; align-items:flex-end;}
+.chat-input-row textarea{flex:1; resize:none; max-height:120px; border-radius:20px; padding:11px 16px;}
+.typing-indicator{font-size:12px; color:var(--ink-faint); font-style:italic; height:18px; padding-left:8px;}
+
+.sidebar-card{padding:14px; margin-bottom:14px;}
+.sidebar-card h5{font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-faint); margin-bottom:10px;}
+.online-row{display:flex; align-items:center; gap:8px; padding:5px 0; font-size:13px;}
+.online-dot{width:8px; height:8px; border-radius:50%; background:var(--success); flex-shrink:0;}
+.rule-item{font-size:12.5px; color:var(--ink-soft); padding:5px 0; display:flex; gap:6px;}
+
+/* ============ PROFILE ============ */
+.profile-cover{height:130px; border-radius:var(--radius-lg); position:relative; margin-bottom:52px;}
+.profile-avatar-lg{width:96px; height:96px; font-size:36px; border:4px solid var(--bg); position:absolute; left:24px; bottom:-42px; box-shadow:var(--shadow);}
+.profile-head-row{display:flex; justify-content:space-between; align-items:flex-start; padding:0 4px; flex-wrap:wrap; gap:10px;}
+.badge-row{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;}
+.profile-stats{display:flex; gap:22px; margin-top:16px; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+.profile-stat b{font-size:18px; display:block;}
+.profile-stat span{font-size:12px; color:var(--ink-faint);}
+
+/* ============ ADMIN ============ */
+.admin-shell{display:grid; grid-template-columns:200px 1fr; gap:20px;}
+@media (max-width:900px){.admin-shell{grid-template-columns:1fr;}}
+.admin-nav-item{display:block; padding:10px 12px; border-radius:10px; font-size:13.5px; font-weight:700; color:var(--ink-soft); margin-bottom:2px;}
+.admin-nav-item.active{background:var(--primary); color:#fff;}
+.stat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:24px;}
+.stat-box{padding:16px;}
+.stat-box b{font-size:24px; font-family:var(--font-display);}
+.stat-box span{font-size:12px; color:var(--ink-faint); display:block; margin-top:2px;}
+table.data-table{width:100%; border-collapse:collapse; font-size:13px;}
+table.data-table th{text-align:left; padding:10px 12px; color:var(--ink-faint); font-size:11.5px; text-transform:uppercase; letter-spacing:.03em; border-bottom:1px solid var(--line);}
+table.data-table td{padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:middle;}
+table.data-table tr:last-child td{border-bottom:none;}
+.status-pill{font-size:11px; font-weight:800; padding:3px 10px; border-radius:100px;}
+.status-pending{background:var(--gold-lt); color:#3A2A05;}
+.status-resolved{background:var(--success-bg); color:var(--success);}
+.status-active{background:var(--success-bg); color:var(--success);}
+.status-banned{background:var(--danger-bg); color:var(--danger);}
+.status-muted{background:#FBE6C0; color:#8A5A00;}
+html.dark .status-muted{background:#3A2E10; color:var(--gold-lt);}
+.table-wrap{overflow-x:auto;}
+
+.switch{position:relative; width:42px; height:24px; flex-shrink:0;}
+.switch input{opacity:0; width:0; height:0;}
+.switch-track{position:absolute; inset:0; background:var(--line); border-radius:100px; transition:.2s; cursor:pointer;}
+.switch-track::before{content:""; position:absolute; width:18px; height:18px; left:3px; top:3px; background:#fff; border-radius:50%; transition:.2s; box-shadow:0 1px 3px rgba(0,0,0,.3);}
+.switch input:checked + .switch-track{background:var(--primary);}
+.switch input:checked + .switch-track::before{transform:translateX(18px);}
+
+.setting-row{display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid var(--line);}
+.setting-row:last-child{border-bottom:none;}
+.setting-row-info b{font-size:14px; display:block;}
+.setting-row-info span{font-size:12.5px; color:var(--ink-faint);}
+
+.notif-item{display:flex; gap:12px; padding:14px; border-radius:12px; align-items:flex-start;}
+.notif-item.unread{background:var(--bg-soft);}
+.notif-item .ico-badge{width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0;}
+
+footer.site-footer{text-align:center; padding:28px 20px 100px; color:var(--ink-faint); font-size:12.5px;}
+footer.site-footer .credit{margin-top:6px; font-weight:700; color:var(--primary);}
+@media (min-width:901px){footer.site-footer{padding-bottom:28px;}}
+</style>
+</head>
+<body>
+
+<!-- ============ TOAST CONTAINER ============ -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ============ AUTH SCREEN ============ -->
+<div id="auth-screen">
+  <div class="auth-bg"></div>
+  <div class="auth-card fade-up">
+    <div class="auth-logo">
+      <div class="brand-mark">💜</div>
+      <h1>ARMY Community</h1>
+      <p>One purple ocean. Every ARMY welcome.</p>
+    </div>
+    <div class="card auth-panel">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Log In</button>
+        <button class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" onsubmit="return handleLogin(event)">
+        <div class="field-group">
+          <label class="field-label">Email</label>
+          <input class="input-field" type="email" id="loginEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Password</label>
+          <input class="input-field" type="password" id="loginPassword" placeholder="••••••••" required>
+        </div>
+        <div style="display:flex; justify-content:flex-end; margin-bottom:16px;">
+          <a class="small-link" onclick="openForgotPassword()">Forgot password?</a>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Log In</button>
+      </form>
+
+      <!-- SIGNUP FORM -->
+      <form id="signupForm" class="hidden" onsubmit="return handleSignup(event)">
+        <div class="field-group">
+          <label class="field-label">Display Name</label>
+          <input class="input-field" id="suDisplayName" placeholder="Your ARMY name" required maxlength="30">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Username</label>
+          <input class="input-field" id="suUsername" placeholder="@username" required maxlength="20" pattern="[a-zA-Z0-9_]+">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Email</label>
+          <input class="input-field" type="email" id="suEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Password</label>
+          <input class="input-field" type="password" id="suPassword" placeholder="Min 8 characters" required minlength="8">
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Create Account</button>
+      </form>
+
+      <div class="divider-or">OR</div>
+      <button class="btn btn-secondary btn-block" onclick="handleGoogleSignIn()">
+        <span>🔎</span> Continue with Google
+      </button>
+
+      <div class="demo-hint">
+        <b>Demo accounts</b> — Admin: admin@army.community / Admin123!<br>
+        Or sign up as a new member to explore the regular experience.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MAIN APP ============ -->
+<div id="app">
+  <div class="shell">
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">💜</div> ARMY Community</div>
+      <nav id="sideNav"></nav>
+      <div class="sidebar-foot">
+        <div class="mini-profile" onclick="navigateTo('profile')" style="cursor:pointer;">
+          <div class="avatar" id="sideAvatar" style="width:38px;height:38px;font-size:14px;"></div>
+          <div style="min-width:0;">
+            <div style="font-weight:800; font-size:13.5px;" id="sideName"></div>
+            <div style="font-size:11.5px; color:var(--ink-faint);" id="sideRole"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <button class="icon-btn hidden" id="backBtn" onclick="goBack()">←</button>
+        <h2 id="topbarTitle">Home</h2>
+        <div class="search-box hidden" id="globalSearchWrap" style="margin-left:auto;">
+          <span class="ico">🔍</span>
+          <input type="text" placeholder="Search communities..." id="globalSearch" oninput="renderExplore()">
+        </div>
+        <div style="margin-left:auto; display:flex; gap:8px; align-items:center;" id="topbarActions">
+          <button class="icon-btn" onclick="toggleTheme()" title="Toggle theme">🌓</button>
+          <button class="icon-btn" onclick="navigateTo('notifications')" title="Notifications">
+            🔔<span class="nav-dot hidden" id="notifDotTop"></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="page-content" id="pageContent"></div>
+
+      <footer class="site-footer">
+        <div>ARMY Community — a fan-made space, built with 💜 for every ARMY.</div>
+        <div class="credit">Created by @bts_votings on YouTube</div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mobile-nav">
+    <div class="mobile-nav-inner" id="mobileNav"></div>
+  </nav>
+</div>
+
+<script>
+/* ======================================================================
+   ARMY COMMUNITY — MVP SINGLE FILE APPLICATION
+   Client-side simulated backend using localStorage as the "database".
+   All permission checks run against DB.users[uid].role — never trust UI.
+====================================================================== */
+
+/* ---------------- DB LAYER ---------------- */
+const DB_KEY = 'army_community_db_v1';
+const SESSION_KEY = 'army_community_session_v1';
+
+function nowISO(){ return new Date().toISOString(); }
+function uid(prefix='id'){ return prefix + '_' + Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4); }
+
+function seedDB(){
+  const admin = {
+    id:'u_admin', email:'admin@army.community', password:'Admin123!',
+    username:'admin', displayName:'ARMY HQ', bio:'Official platform administrator. Keeping the purple ocean safe. 💜',
+    avatarColor:'#4F3583', country:'Global', bias:'All 7', joinDate:'2024-06-13',
+    role:'admin', verified:true, emailVerified:true,
+    badges:['admin'], status:'active', mutedUntil:null, bannedAt:null, warnings:[],
+    adminNotes:[], featuredCreator:true
+  };
+  const users = {
+    u_admin: admin,
+    u_mod1:{ id:'u_mod1', email:'mod@army.community', password:'Mod12345!', username:'purple_guardian', displayName:'Purple Guardian', bio:'Community moderator. DM me if you need help 🛡️', avatarColor:'#3E8E5A', country:'Philippines', bias:'Jimin', joinDate:'2024-07-02', role:'moderator', verified:true, emailVerified:true, badges:['moderator'], status:'active', mutedUntil:null, bannedAt:null, warnings:[], adminNotes:[], featuredCreator:false },
+    u_creator1:{ id:'u_creator1', email:'taekook.edits@army.community', password:'Creator1!', username:'taekook_edits', displayName:'Tae✨Edits', bio:'Editor & fan-project organizer. Featured by Admin 🎬', avatarColor:'#D9A438', country:'South Korea', bias:'V', joinDate:'2024-08-11', role:'featured_creator', verified:true, emailVerified:true, badges:['featured_creator','verified'], status:'active', mutedUntil:null, bannedAt:null, warnings:[], adminNotes:[], featuredCreator:true },
+    u_demo1:{ id:'u_demo1', email:'jiminie.jam@army.community', password:'Demo1234!', username:'jiminie_jam', displayName:'Jiminie Jam', bio:'Streaming since Boy With Luv 🎧', avatarColor:'#C24A4A', country:'Indonesia', bias:'Jimin', joinDate:'2025-01-20', role:'user', verified:false, emailVerified:true, badges:['helpful'], status:'active', mutedUntil:null, bannedAt:null, warnings:[], adminNotes:[], featuredCreator:false },
+    u_demo2:{ id:'u_demo2', email:'namjoon.reads@army.community', password:'Demo1234!', username:'namjoon_reads', displayName:'RM Reading List', bio:'Here for the lyrics and the philosophy 📚', avatarColor:'#2A6FB0', country:'USA', bias:'RM', joinDate:'2025-02-14', role:'user', verified:false, emailVerified:true, badges:[], status:'active', mutedUntil:null, bannedAt:null, warnings:[], adminNotes:[], featuredCreator:false },
+    u_demo3:{ id:'u_demo3', email:'suga.suggestions@army.community', password:'Demo1234!', username:'agust_d_fan', displayName:'Agust D Fan', bio:'Producer appreciation account 🎹', avatarColor:'#8F6FD1', country:'Brazil', bias:'Suga', joinDate:'2025-03-03', role:'user', verified:false, emailVerified:true, badges:[], status:'active', mutedUntil:null, bannedAt:null, warnings:[], adminNotes:[], featuredCreator:false }
+  };
+
+  const communities = {
+    c_general:{ id:'c_general', name:'General ARMY Chat', desc:'The main lounge — talk about anything BTS & ARMY related.', category:'General ARMY Chat', icon:'💜', bannerColor1:'#6E4CB0', bannerColor2:'#8F6FD1', creatorId:'u_admin', createdAt:'2024-06-13', members:['u_admin','u_mod1','u_creator1','u_demo1','u_demo2','u_demo3'], mods:['u_mod1'], rules:['Be respectful to every member.','No hate speech, harassment, or discrimination.','Keep spoilers tagged.','No spam or self-promo without permission.'], pinned:[], announcements:['Welcome to ARMY Community! Please read the rules before posting 💜'] },
+    c_news:{ id:'c_news', name:'BTS News & Updates', desc:'Official schedules, comebacks, and verified news only.', category:'BTS News & Updates', icon:'📰', bannerColor1:'#2A6FB0', bannerColor2:'#6E4CB0', creatorId:'u_admin', createdAt:'2024-06-14', members:['u_admin','u_demo2'], mods:[], rules:['Sources must be credible.','No unverified rumors presented as fact.'], pinned:[], announcements:[] },
+    c_streaming:{ id:'c_streaming', name:'Streaming & Voting', desc:'Coordinate streaming parties and voting pushes.', category:'Streaming & Voting', icon:'📊', bannerColor1:'#3E8E5A', bannerColor2:'#67C48B', creatorId:'u_admin', createdAt:'2024-06-15', members:['u_admin','u_demo1'], mods:[], rules:['No account-buying or illegal streaming methods.','Share legitimate platforms only.'], pinned:[], announcements:[] },
+    c_fanprojects:{ id:'c_fanprojects', name:'Fan Projects', desc:'Organize birthday projects, fundraisers, and collabs.', category:'Fan Projects', icon:'🎁', bannerColor1:'#D9A438', bannerColor2:'#F0D089', creatorId:'u_creator1', createdAt:'2024-08-12', members:['u_admin','u_creator1','u_demo1'], mods:[], rules:['All fundraisers must be transparent.','Credit original project organizers.'], pinned:[], announcements:['🎉 V Day project applications open until the 25th!'] },
+    c_edits:{ id:'c_edits', name:'Edits & Content Creation', desc:'Share edits, moodboards, and creative BTS content.', category:'Edits & Content Creation', icon:'🎬', bannerColor1:'#B0397E', bannerColor2:'#E88AC1', creatorId:'u_creator1', createdAt:'2024-08-13', members:['u_admin','u_creator1'], mods:[], rules:['Credit your sources.','No reposting without permission.'], pinned:[], announcements:[] },
+    c_namjoon:{ id:'c_namjoon', name:'Namjoon Space', desc:'All things RM — mixtapes, art, and quiet philosopher energy.', category:'Member Discussions', icon:'🐨', bannerColor1:'#5B5170', bannerColor2:'#8E84A3', creatorId:'u_admin', createdAt:'2024-06-16', members:['u_admin','u_demo2'], mods:[], rules:['Stay on-topic for Namjoon appreciation.'], pinned:[], announcements:[] },
+    c_yoongi:{ id:'c_yoongi', name:'Yoongi Space', desc:'Agust D, production talk, and gremlin-hours appreciation.', category:'Member Discussions', icon:'🐈', bannerColor1:'#4F3583', bannerColor2:'#7C5CC7', creatorId:'u_admin', createdAt:'2024-06-16', members:['u_admin','u_demo3'], mods:[], rules:['Stay on-topic for Yoongi appreciation.'], pinned:[], announcements:[] },
+    c_jimin:{ id:'c_jimin', name:'Jimin Space', desc:'Dance breaks, vocal runs, and Jiminie love.', category:'Member Discussions', icon:'🐥', bannerColor1:'#C24A4A', bannerColor2:'#E88A8A', creatorId:'u_admin', createdAt:'2024-06-16', members:['u_admin','u_demo1'], mods:[], rules:['Stay on-topic for Jimin appreciation.'], pinned:[], announcements:[] },
+    c_ph:{ id:'c_ph', name:'Philippines ARMY', desc:'Local meetups, streaming parties, and PH-based projects.', category:'Country/Region Communities', icon:'🇵🇭', bannerColor1:'#3E8E5A', bannerColor2:'#D9A438', creatorId:'u_admin', createdAt:'2024-06-17', members:['u_admin','u_mod1','u_demo1'], mods:['u_mod1'], rules:['English or Filipino welcome.','Follow local meetup safety guidelines.'], pinned:[], announcements:[] }
+  };
+
+  const now = Date.now();
+  const messages = {
+    c_general: [
+      mkMsg('c_general','u_admin', now-1000*60*60*5, 'Welcome to ARMY Community! 💜 So glad to have all of you here.'),
+      mkMsg('c_general','u_demo1', now-1000*60*58, 'omg this platform is so pretty 😭 the purple theme!!'),
+      mkMsg('c_general','u_mod1', now-1000*60*40, 'Reminder: please keep spoilers tagged in the news channel 🙏'),
+      mkMsg('c_general','u_demo2', now-1000*60*12, 'anyone else re-reading the Butter lyrics at 2am or is it just me'),
+      mkMsg('c_general','u_demo3', now-1000*60*3, '@namjoon_reads literally always lol')
+    ],
+    c_fanprojects: [
+      mkMsg('c_fanprojects','u_creator1', now-1000*60*60*20, 'Kicking off the V Day billboard project planning here! 🎉 Drop your ideas below.'),
+      mkMsg('c_fanprojects','u_demo1', now-1000*60*60*18, 'could we do a fund page with transparent tracking?')
+    ]
+  };
+
+  const db = {
+    users, communities, messages,
+    reactions:{}, replies:{}, reports:[], notifications:{}, banHistory:[], adminActions:[],
+    nextIds:{}
+  };
+  localStorage.setItem(DB_KEY, JSON.stringify(db));
+}
+
+function mkMsg(commId, userId, ts, text){
+  return { id: uid('m'), communityId:commId, userId, text, createdAt:new Date(ts).toISOString(), editedAt:null, deleted:false, replyTo:null, imageData:null };
+}
+
+function loadDB(){
+  let raw = localStorage.getItem(DB_KEY);
+  if(!raw){ seedDB(); raw = localStorage.getItem(DB_KEY); }
+  return JSON.parse(raw);
+}
+function saveDB(db){ localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+
+/* ---------------- SESSION ---------------- */
+function getSession(){ try{ return JSON.parse(localStorage.getItem(SESSION_KEY)); }catch(e){ return null; } }
+function setSession(uidVal){ localStorage.setItem(SESSION_KEY, JSON.stringify({ userId: uidVal, ts: Date.now() })); }
+function clearSession(){ localStorage.removeItem(SESSION_KEY); }
+function currentUser(){
+  const s = getSession();
+  if(!s) return null;
+  const db = loadDB();
+  return db.users[s.userId] || null;
+}
+
+/* ---------------- PERMISSION HELPERS (checked before every sensitive render/action) ---------------- */
+function isAdmin(u){ return !!u && u.role==='admin'; }
+function isModerator(u){ return !!u && (u.role==='moderator' || u.role==='admin'); }
+function isFeaturedCreator(u){ return !!u && (u.featuredCreator===true || u.role==='admin'); }
+function isBannedOrMuted(u){
+  if(!u) return {blocked:false};
+  if(u.status==='banned') return {blocked:true, reason:'banned'};
+  if(u.mutedUntil && new Date(u.mutedUntil) > new Date()) return {blocked:true, reason:'muted', until:u.mutedUntil};
+  return {blocked:false};
+}
+
+/* ---------------- TOASTS ---------------- */
+function toast(msg, type='info'){
+  const wrap = document.getElementById('toastWrap');
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  const icon = type==='success'?'✅':type==='error'?'⚠️':'💬';
+  el.innerHTML = `<span>${icon}</span><span>${escapeHTML(msg)}</span>`;
+  wrap.appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transform='translateX(20px)'; el.style.transition='.25s'; setTimeout(()=>el.remove(),260); }, 3200);
+}
+
+function escapeHTML(str){
+  if(str==null) return '';
+  return String(str).replace(/[&<>"']/g, s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+
+/* ---------------- PROFANITY / ABUSE FILTER (basic client-side heuristic) ---------------- */
+const BAD_WORDS = ['idiot','stupid','hate you','kill yourself','loser','ugly freak']; // MVP heuristic list — production would use a real moderation service
+function containsAbuse(text){
+  const lower = text.toLowerCase();
+  return BAD_WORDS.some(w=>lower.includes(w));
+}
+
+/* ---------------- RATE LIMITING ---------------- */
+let lastMessageTs = 0;
+const MSG_COOLDOWN_MS = 900;
+
+/* ======================================================================
+   AUTH
+====================================================================== */
+function switchAuthTab(tab){
+  document.getElementById('tabLogin').classList.toggle('active', tab==='login');
+  document.getElementById('tabSignup').classList.toggle('active', tab==='signup');
+  document.getElementById('loginForm').classList.toggle('hidden', tab!=='login');
+  document.getElementById('signupForm').classList.toggle('hidden', tab!=='signup');
+}
+
+function handleLogin(e){
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('loginPassword').value;
+  const db = loadDB();
+  const user = Object.values(db.users).find(u=>u.email.toLowerCase()===email);
+  if(!user || user.password !== pass){
+    toast('Incorrect email or password.', 'error');
+    return false;
+  }
+  const banCheck = isBannedOrMuted(user);
+  if(banCheck.blocked && banCheck.reason==='banned'){
+    toast('This account has been banned from the platform.', 'error');
+    return false;
+  }
+  if(!user.emailVerified){
+    toast('Please verify your email before logging in. Check the verification prompt.', 'error');
+    pendingVerifyUser = user.id;
+    openEmailVerifyModal();
+    return false;
+  }
+  setSession(user.id);
+  toast(`Welcome back, ${user.displayName}! 💜`, 'success');
+  bootApp();
+  return false;
+}
+
+let pendingVerifyUser = null;
+
+function handleSignup(e){
+  e.preventDefault();
+  const displayName = document.getElementById('suDisplayName').value.trim();
+  let username = document.getElementById('suUsername').value.trim().replace(/^@/,'');
+  const email = document.getElementById('suEmail').value.trim().toLowerCase();
+  const password = document.getElementById('suPassword').value;
+
+  const db = loadDB();
+  if(Object.values(db.users).some(u=>u.email.toLowerCase()===email)){
+    toast('An account with this email already exists.', 'error'); return false;
+  }
+  if(Object.values(db.users).some(u=>u.username.toLowerCase()===username.toLowerCase())){
+    toast('That username is taken. Try another.', 'error'); return false;
+  }
+  if(password.length < 8){ toast('Password must be at least 8 characters.', 'error'); return false; }
+
+  const colors = ['#6E4CB0','#C24A4A','#3E8E5A','#2A6FB0','#D9A438','#B0397E'];
+  const newUser = {
+    id: uid('u'), email, password, username, displayName,
+    bio:'', avatarColor: colors[Math.floor(Math.random()*colors.length)],
+    country:'', bias:'', joinDate: new Date().toISOString().slice(0,10),
+    role:'user', verified:false, emailVerified:false,
+    badges:[], status:'active', mutedUntil:null, bannedAt:null, warnings:[], adminNotes:[], featuredCreator:false
+  };
+  db.users[newUser.id] = newUser;
+  saveDB(db);
+  toast('Account created! Please verify your email to continue.', 'success');
+  pendingVerifyUser = newUser.id;
+  openEmailVerifyModal();
+  return false;
+}
+
+function openEmailVerifyModal(){
+  const db = loadDB();
+  const u = db.users[pendingVerifyUser];
+  if(!u) return;
+  showModal(`
+    <h3 style="margin-bottom:10px;">Verify your email 📩</h3>
+    <p style="color:var(--ink-soft); font-size:14px; line-height:1.6; margin-bottom:18px;">
+      We've sent a verification link to <b>${escapeHTML(u.email)}</b>. For this demo, click below to simulate confirming your email.
+    </p>
+    <button class="btn btn-primary btn-block" onclick="simulateVerifyEmail()">Simulate: Verify Email</button>
+    <button class="btn btn-ghost btn-block" style="margin-top:8px;" onclick="closeModal()">I'll do this later</button>
+  `);
+}
+function simulateVerifyEmail(){
+  const db = loadDB();
+  const u = db.users[pendingVerifyUser];
+  if(u){
+    u.emailVerified = true;
+    saveDB(db);
+    closeModal();
+    toast('Email verified! You now have full access.', 'success');
+    setSession(u.id);
+    bootApp();
+  }
+}
+
+function openForgotPassword(){
+  showModal(`
+    <h3 style="margin-bottom:10px;">Reset your password 🔑</h3>
+    <div class="field-group">
+      <label class="field-label">Email</label>
+      <input class="input-field" id="fpEmail" type="email" placeholder="you@example.com">
+    </div>
+    <button class="btn btn-primary btn-block" onclick="sendResetLink()">Send Reset Link</button>
+  `);
+}
+function sendResetLink(){
+  const email = document.getElementById('fpEmail').value.trim().toLowerCase();
+  const db = loadDB();
+  const user = Object.values(db.users).find(u=>u.email.toLowerCase()===email);
+  if(!user){ toast('No account found with that email.', 'error'); return; }
+  closeModal();
+  showModal(`
+    <h3 style="margin-bottom:10px;">Check your inbox 📬</h3>
+    <p style="color:var(--ink-soft); font-size:14px; margin-bottom:18px;">A reset link was sent to <b>${escapeHTML(email)}</b>. For this demo, set a new password directly below.</p>
+    <div class="field-group">
+      <label class="field-label">New Password</label>
+      <input class="input-field" id="newPass" type="password" minlength="8" placeholder="Min 8 characters">
+    </div>
+    <button class="btn btn-primary btn-block" onclick="confirmReset('${user.id}')">Set New Password</button>
+  `);
+}
+function confirmReset(userId){
+  const pass = document.getElementById('newPass').value;
+  if(pass.length<8){ toast('Password must be at least 8 characters.', 'error'); return; }
+  const db = loadDB();
+  db.users[userId].password = pass;
+  saveDB(db);
+  closeModal();
+  toast('Password updated! You can now log in.', 'success');
+}
+
+function handleGoogleSignIn(){
+  toast('Google Sign-In is available in the full deployment. Please use email for this demo.', 'info');
+}
+
+function logout(){
+  clearSession();
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('auth-screen').style.display = 'flex';
+  toast('Logged out. See you soon! 💜', 'info');
+}
+
+/* ======================================================================
+   MODALS
+====================================================================== */
+function showModal(innerHTML, large=false){
+  closeModal();
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.id = 'activeModalOverlay';
+  overlay.onclick = (e)=>{ if(e.target===overlay) closeModal(); };
+  overlay.innerHTML = `<div class="modal ${large?'modal-lg':''}" onclick="event.stopPropagation()">${innerHTML}</div>`;
+  document.body.appendChild(overlay);
+}
+function closeModal(){
+  const m = document.getElementById('activeModalOverlay');
+  if(m) m.remove();
+}
+
+/* ======================================================================
+   APP BOOT & NAVIGATION
+====================================================================== */
+let currentRoute = 'home';
+let routeParams = {};
+let routeHistory = [];
+let chatPollInterval = null;
+let replyingTo = null;
+let activeCommunityId = null;
+
+function bootApp(){
+  const user = currentUser();
+  if(!user){ document.getElementById('auth-screen').style.display='flex'; document.getElementById('app').style.display='none'; return; }
+  const banCheck = isBannedOrMuted(user);
+  if(banCheck.blocked && banCheck.reason==='banned'){
+    logout(); toast('This account has been banned.', 'error'); return;
+  }
+  document.getElementById('auth-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  applyTheme();
+  renderNav();
+  navigateTo('home');
+}
+
+function navConfig(user){
+  const items = [
+    {route:'home', icon:'🏠', label:'Home'},
+    {route:'explore', icon:'🧭', label:'Explore'},
+    {route:'my-communities', icon:'👥', label:'My Communities'},
+    {route:'notifications', icon:'🔔', label:'Notifications'},
+    {route:'profile', icon:'👤', label:'Profile'},
+    {route:'settings', icon:'⚙️', label:'Settings'}
+  ];
+  if(isAdmin(user)) items.push({route:'admin', icon:'🛡️', label:'Admin Dashboard'});
+  return items;
+}
+
+function renderNav(){
+  const user = currentUser();
+  if(!user) return;
+  const items = navConfig(user);
+  const unread = countUnreadNotifications(user.id);
+
+  document.getElementById('sideNav').innerHTML = items.map(it=>`
+    <a class="nav-item ${currentRoute===it.route?'active':''}" onclick="navigateTo('${it.route}')">
+      <span class="ico">${it.icon}</span> ${it.label}
+      ${it.route==='notifications' && unread>0 ? `<span class="nav-dot">${unread}</span>`:''}
+    </a>
+  `).join('') + `<a class="nav-item" onclick="logout()"><span class="ico">🚪</span> Log Out</a>`;
+
+  document.getElementById('mobileNav').innerHTML = items.slice(0,5).map(it=>`
+    <a class="mobile-nav-item ${currentRoute===it.route?'active':''}" onclick="navigateTo('${it.route}')">
+      <span class="ico">${it.icon}</span>${it.label.split(' ')[0]}
+      ${it.route==='notifications' && unread>0 ? `<span class="mn-dot"></span>`:''}
+    </a>
+  `).join('');
+
+  document.getElementById('sideAvatar').innerHTML = avatarHTML(user, 38);
+  document.getElementById('sideName').textContent = user.displayName;
+  document.getElementById('sideRole').textContent = roleLabel(user);
+  document.getElementById('notifDotTop').classList.toggle('hidden', unread===0);
+  document.getElementById('notifDotTop').textContent = unread;
+}
+
+function roleLabel(u){
+  if(u.role==='admin') return 'Administrator';
+  if(u.role==='moderator') return 'Moderator';
+  if(u.featuredCreator) return 'Featured Creator';
+  return '@'+u.username;
+}
+
+function navigateTo(route, params={}){
+  currentRoute = route; routeParams = params;
+  if(chatPollInterval){ clearInterval(chatPollInterval); chatPollInterval = null; }
+  document.getElementById('backBtn').classList.toggle('hidden', !(route==='community'));
+  document.getElementById('globalSearchWrap').classList.toggle('hidden', route!=='explore');
+  const titles = {home:'Home', explore:'Explore Communities', 'my-communities':'My Communities', notifications:'Notifications', profile:'Profile', settings:'Settings', admin:'Admin Dashboard', community:'Community'};
+  document.getElementById('topbarTitle').textContent = titles[route] || 'ARMY Community';
+  renderNav();
+  const renderers = {
+    home: renderHome, explore: renderExplore, 'my-communities': renderMyCommunities,
+    notifications: renderNotifications, profile: ()=>renderProfile(routeParams.userId), settings: renderSettings,
+    admin: renderAdmin, community: ()=>renderCommunity(routeParams.communityId)
+  };
+  (renderers[route] || renderHome)();
+  window.scrollTo(0,0);
+}
+function goBack(){ navigateTo('explore'); }
+
+/* ======================================================================
+   AVATAR / BADGE HELPERS
+====================================================================== */
+function avatarHTML(user, size=40){
+  const initials = (user.displayName||'?').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  return `<div class="avatar" style="width:${size}px;height:${size}px;font-size:${size*0.38}px;background:${user.avatarColor}22;color:${user.avatarColor};">${initials}</div>`;
+}
+function badgesHTML(user){
+  let out = '';
+  if(user.role==='admin') out += `<span class="badge badge-admin">👑 Admin</span>`;
+  if(user.role==='moderator') out += `<span class="badge badge-mod">🛡️ Moderator</span>`;
+  if(user.featuredCreator && user.role!=='admin') out += `<span class="badge badge-creator">⭐ Featured Creator</span>`;
+  if(user.badges?.includes('verified')) out += `<span class="badge badge-verified">✔ Verified</span>`;
+  if(user.badges?.includes('helpful')) out += `<span class="badge badge-helpful">💛 Helpful</span>`;
+  return out;
+}
+
+/* ======================================================================
+   HOME PAGE
+====================================================================== */
+function renderHome(){
+  const db = loadDB(); const user = currentUser();
+  const communities = Object.values(db.communities);
+  const featured = communities.slice(0,3);
+  const recentlyActive = [...communities].sort((a,b)=>{
+    const am = (db.messages[a.id]||[]).slice(-1)[0]?.createdAt || a.createdAt;
+    const bm = (db.messages[b.id]||[]).slice(-1)[0]?.createdAt || b.createdAt;
+    return new Date(bm)-new Date(am);
+  }).slice(0,4);
+  const featuredCreators = Object.values(db.users).filter(u=>u.featuredCreator && u.role!=='admin');
+
+  const totalMsgs = Object.values(db.messages).reduce((s,arr)=>s+arr.length,0);
+
+  document.getElementById('pageContent').innerHTML = `
+    <div class="hero-panel fade-up">
+      <h1>Welcome back, ${escapeHTML(user.displayName)} 💜</h1>
+      <p>One purple ocean, endless spaces to belong. Explore communities, join the conversation, and stay close to fellow ARMYs around the world.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>${communities.length}</b><span>Communities</span></div>
+        <div class="hero-stat"><b>${Object.keys(db.users).length}</b><span>Members</span></div>
+        <div class="hero-stat"><b>${totalMsgs}</b><span>Messages sent</span></div>
+      </div>
+    </div>
+
+    <div class="card fade-up" style="padding:16px 18px; margin-bottom:6px;">
+      <h5 style="font-size:12.5px; text-transform:uppercase; color:var(--ink-faint); letter-spacing:.04em; margin-bottom:10px;">📣 Announcements</h5>
+      ${getAllAnnouncements(db).slice(0,3).map(a=>`
+        <div style="padding:8px 0; border-bottom:1px solid var(--line); font-size:13.5px;">
+          <b>${escapeHTML(a.communityName)}:</b> ${escapeHTML(a.text)}
+        </div>
+      `).join('') || `<div style="color:var(--ink-faint); font-size:13px;">No announcements yet.</div>`}
+    </div>
+
+    <div class="section-head"><h3>✨ Featured Communities</h3><a class="see-all" onclick="navigateTo('explore')">See all →</a></div>
+    <div class="grid-communities">${featured.map(c=>communityCardHTML(c, db)).join('')}</div>
+
+    <div class="section-head"><h3>🔥 Recently Active</h3><a class="see-all" onclick="navigateTo('explore')">See all →</a></div>
+    <div class="grid-communities">${recentlyActive.map(c=>communityCardHTML(c, db)).join('')}</div>
+
+    ${featuredCreators.length ? `
+    <div class="section-head"><h3>🌟 Featured Creators</h3></div>
+    <div class="grid-communities">
+      ${featuredCreators.map(u=>`
+        <div class="card" style="padding:16px; cursor:pointer;" onclick="navigateTo('profile',{userId:'${u.id}'})">
+          <div style="display:flex; gap:12px; align-items:center;">
+            ${avatarHTML(u,48)}
+            <div style="min-width:0;">
+              <div style="font-weight:800; font-size:14px;">${escapeHTML(u.displayName)}</div>
+              <div style="font-size:12px; color:var(--ink-faint);">@${escapeHTML(u.username)}</div>
+            </div>
+          </div>
+          <div class="badge-row" style="margin-top:10px;">${badgesHTML(u)}</div>
+        </div>
+      `).join('')}
+    </div>` : ''}
+
+    <div class="section-head"><h3>📅 Upcoming Fan Events</h3></div>
+    <div class="card" style="padding:16px 18px;">
+      ${upcomingEvents().map(ev=>`
+        <div class="list-row">
+          <div style="width:44px; height:44px; border-radius:12px; background:var(--bg-soft); display:flex; align-items:center; justify-content:center; font-size:18px;">${ev.icon}</div>
+          <div style="flex:1;">
+            <div style="font-weight:700; font-size:13.5px;">${escapeHTML(ev.title)}</div>
+            <div style="font-size:12px; color:var(--ink-faint);">${escapeHTML(ev.date)}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function upcomingEvents(){
+  return [
+    {icon:'🎂', title:"V's Birthday Project — Global Billboard", date:'Dec 30 · Fan Projects'},
+    {icon:'📀', title:'Comeback Countdown Livestream Party', date:'Jan 15 · Streaming & Voting'},
+    {icon:'🎤', title:'ARMY Meetup — Manila Chapter', date:'Feb 2 · Philippines ARMY'}
+  ];
+}
+function getAllAnnouncements(db){
+  const out = [];
+  Object.values(db.communities).forEach(c=>{
+    (c.announcements||[]).forEach(a=>out.push({communityName:c.name, text:a}));
+  });
+  return out;
+}
+
+function communityCardHTML(c, db){
+  const memberCount = c.members.length;
+  const creator = db.users[c.creatorId];
+  return `
+  <div class="card community-card fade-up" onclick="navigateTo('community',{communityId:'${c.id}'})">
+    <div class="cc-banner" style="background:linear-gradient(135deg,${c.bannerColor1},${c.bannerColor2});"></div>
+    <div class="cc-body">
+      <div class="avatar cc-icon" style="background:${c.bannerColor1}22; color:${c.bannerColor1}; font-size:20px;">${c.icon}</div>
+      <h4>${escapeHTML(c.name)}</h4>
+      <div class="cc-cat">${escapeHTML(c.category)}</div>
+      <div class="cc-desc">${escapeHTML(c.desc)}</div>
+      <div class="cc-meta">
+        <span>👥 ${memberCount} members</span>
+        <span>by ${escapeHTML(creator?.displayName||'Admin')}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ======================================================================
+   EXPLORE PAGE
+====================================================================== */
+const CATEGORIES = ['All','General ARMY Chat','BTS News & Updates','Streaming & Voting','Fan Projects','Music & Albums','Edits & Content Creation','Member Discussions','Country/Region Communities'];
+let activeCategory = 'All';
+
+function renderExplore(){
+  const db = loadDB();
+  const query = (document.getElementById('globalSearch')?.value || '').toLowerCase();
+  let communities = Object.values(db.communities);
+  if(activeCategory !== 'All') communities = communities.filter(c=>c.category===activeCategory);
+  if(query) communities = communities.filter(c=>c.name.toLowerCase().includes(query) || c.desc.toLowerCase().includes(query));
+
+  document.getElementById('pageContent').innerHTML = `
+    <div class="pill-tabs" style="margin-bottom:18px;">
+      ${CATEGORIES.map(cat=>`<button class="pill-tab ${activeCategory===cat?'active':''}" onclick="setCategory('${cat.replace(/'/g,"\\'")}')">${cat}</button>`).join('')}
+    </div>
+    ${communities.length ? `<div class="grid-communities">${communities.map(c=>communityCardHTML(c, db)).join('')}</div>`
+      : `<div class="empty-state"><div style="font-size:40px;">🔍</div><p>No communities found. Try a different search or category.</p></div>`}
+  `;
+}
+function setCategory(cat){ activeCategory = cat; renderExplore(); }
+
+/* ======================================================================
+   MY COMMUNITIES
+====================================================================== */
+function renderMyCommunities(){
+  const db = loadDB(); const user = currentUser();
+  const mine = Object.values(db.communities).filter(c=>c.members.includes(user.id));
+  const canCreate = isFeaturedCreator(user);
+
+  document.getElementById('pageContent').innerHTML = `
+    <div class="section-head" style="margin-top:0;">
+      <h3>Your Communities</h3>
+      ${canCreate ? `<button class="btn btn-primary btn-sm" onclick="openCreateCommunityModal()">+ Create a Community</button>` : ''}
+    </div>
+    ${mine.length ? `<div class="grid-communities">${mine.map(c=>communityCardHTML(c, db)).join('')}</div>`
+      : `<div class="empty-state"><div style="font-size:40px;">👥</div><p>You haven't joined any communities yet.</p><button class="btn btn-primary" style="margin-top:14px;" onclick="navigateTo('explore')">Explore Communities</button></div>`}
+
+    ${canCreate ? `
+    <div class="section-head"><h3>Communities You Manage</h3></div>
+    ${(() => {
+      const created = Object.values(db.communities).filter(c=>c.creatorId===user.id);
+      return created.length ? `<div class="grid-communities">${created.map(c=>communityCardHTML(c, db)).join('')}</div>`
+        : `<div class="empty-state" style="padding:24px;"><p style="font-size:13px;">You haven't created a community yet.</p></div>`;
+    })()}
+    ` : `
+    <div class="card fade-up" style="padding:20px; margin-top:24px; text-align:center; color:var(--ink-soft);">
+      <div style="font-size:28px; margin-bottom:8px;">🔒</div>
+      <p style="font-size:13.5px; max-width:420px; margin:0 auto;">Community creation is limited to <b>Featured Community Creators</b> personally selected by the Admin. Keep being an awesome member of the purple ocean — you might get featured! 💜</p>
+    </div>`}
+  `;
+}
+
+/* ---- Create Community Modal (only reachable if isFeaturedCreator — also re-checked in submit) ---- */
+function openCreateCommunityModal(){
+  const user = currentUser();
+  if(!isFeaturedCreator(user)){ toast('You do not have permission to create communities.', 'error'); return; } // backend-equivalent re-check
+  showModal(`
+    <h3 style="margin-bottom:14px;">Create a Community 🎨</h3>
+    <div class="field-group">
+      <label class="field-label">Community Name</label>
+      <input class="input-field" id="ncName" maxlength="40" placeholder="e.g. Hobi Space">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Description</label>
+      <textarea class="input-field" id="ncDesc" rows="3" maxlength="200" placeholder="What's this community about?"></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Category</label>
+      <select class="input-field" id="ncCategory">${CATEGORIES.filter(c=>c!=='All').map(c=>`<option>${c}</option>`).join('')}</select>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Icon (emoji)</label>
+      <input class="input-field" id="ncIcon" maxlength="2" placeholder="💜" value="💜">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Community Rules (one per line)</label>
+      <textarea class="input-field" id="ncRules" rows="3" placeholder="Be respectful.&#10;No spam."></textarea>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="submitCreateCommunity()">Create Community</button>
+  `, true);
+}
+function submitCreateCommunity(){
+  const user = currentUser();
+  if(!isFeaturedCreator(user)){ toast('Permission denied.', 'error'); closeModal(); return; } // hard backend-style re-check
+  const name = document.getElementById('ncName').value.trim();
+  const desc = document.getElementById('ncDesc').value.trim();
+  const category = document.getElementById('ncCategory').value;
+  const icon = document.getElementById('ncIcon').value.trim() || '💜';
+  const rules = document.getElementById('ncRules').value.split('\n').map(r=>r.trim()).filter(Boolean);
+  if(!name || !desc){ toast('Please fill in name and description.', 'error'); return; }
+
+  const db = loadDB();
+  const palette = [['#6E4CB0','#8F6FD1'],['#2A6FB0','#6E4CB0'],['#3E8E5A','#67C48B'],['#D9A438','#F0D089'],['#B0397E','#E88AC1']];
+  const [c1,c2] = palette[Math.floor(Math.random()*palette.length)];
+  const newComm = {
+    id: uid('c'), name, desc, category, icon, bannerColor1:c1, bannerColor2:c2,
+    creatorId: user.id, createdAt: nowISO(), members:[user.id], mods:[], rules, pinned:[], announcements:[]
+  };
+  db.communities[newComm.id] = newComm;
+  db.messages[newComm.id] = [];
+  logAdminAction(db, user.id, 'community_created', `Created community "${name}"`);
+  saveDB(db);
+  closeModal();
+  toast(`"${name}" community created! 🎉`, 'success');
+  navigateTo('community',{communityId:newComm.id});
+}
+
+/* ======================================================================
+   COMMUNITY DETAIL + CHAT
+====================================================================== */
+let activeCommTab = 'chat';
+function renderCommunity(communityId){
+  const db = loadDB(); const user = currentUser();
+  const c = db.communities[communityId];
+  if(!c){ navigateTo('explore'); return; }
+  activeCommunityId = communityId;
+  const isMember = c.members.includes(user.id);
+  const isCreator = c.creatorId === user.id;
+  const isCommMod = c.mods.includes(user.id) || isModerator(user);
+
+  document.getElementById('pageContent').innerHTML = `
+    <div class="comm-header fade-up">
+      <div class="comm-banner" style="background:linear-gradient(135deg,${c.bannerColor1},${c.bannerColor2});">
+        <div class="comm-banner-overlay"></div>
+        <div class="comm-header-info">
+          <div class="avatar cc-icon" style="background:rgba(255,255,255,.25); color:#fff;">${c.icon}</div>
+          <div style="flex:1; min-width:0;">
+            <h2>${escapeHTML(c.name)}</h2>
+            <div class="comm-cat-pill">${escapeHTML(c.category)} · ${c.members.length} members</div>
+          </div>
+          <div>
+            ${isMember
+              ? `<button class="btn btn-secondary btn-sm" onclick="leaveCommunity('${c.id}')">Joined ✓</button>`
+              : `<button class="btn btn-gold btn-sm" onclick="joinCommunity('${c.id}')">+ Join</button>`}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="comm-body-panel">
+      <div class="comm-tab-row">
+        <div class="comm-tab ${activeCommTab==='chat'?'active':''}" onclick="setCommTab('chat')">💬 Chat</div>
+        <div class="comm-tab ${activeCommTab==='about'?'active':''}" onclick="setCommTab('about')">ℹ️ About & Rules</div>
+        ${(isCreator||isCommMod) ? `<div class="comm-tab ${activeCommTab==='manage'?'active':''}" onclick="setCommTab('manage')">🛠️ Manage</div>` : ''}
+      </div>
+      <div id="commTabBody" style="padding-top:14px;"></div>
+    </div>
+  `;
+  renderCommTabBody(c, user, isMember, isCreator, isCommMod);
+}
+function setCommTab(t){ activeCommTab = t; const db=loadDB(); renderCommTabBody(db.communities[activeCommunityId], currentUser(), db.communities[activeCommunityId].members.includes(currentUser().id), db.communities[activeCommunityId].creatorId===currentUser().id, db.communities[activeCommunityId].mods.includes(currentUser().id)||isModerator(currentUser())); }
+
+function renderCommTabBody(c, user, isMember, isCreator, isCommMod){
+  const body = document.getElementById('commTabBody');
+  if(chatPollInterval){ clearInterval(chatPollInterval); chatPollInterval=null; }
+
+  if(activeCommTab==='about'){
+    body.innerHTML = `
+      <p style="font-size:14px; color:var(--ink-soft); line-height:1.6; margin-bottom:16px;">${escapeHTML(c.desc)}</p>
+      <h5 style="font-size:12.5px; text-transform:uppercase; color:var(--ink-faint); margin-bottom:8px;">📋 Community Rules</h5>
+      ${c.rules.map((r,i)=>`<div class="rule-item"><b>${i+1}.</b> ${escapeHTML(r)}</div>`).join('') || '<div style="color:var(--ink-faint); font-size:13px;">No rules set.</div>'}
+      <h5 style="font-size:12.5px; text-transform:uppercase; color:var(--ink-faint); margin:18px 0 8px;">📣 Announcements</h5>
+      ${c.announcements.map(a=>`<div style="padding:10px 12px; background:var(--bg-soft); border-radius:10px; margin-bottom:8px; font-size:13.5px;">${escapeHTML(a)}</div>`).join('') || '<div style="color:var(--ink-faint); font-size:13px;">No announcements.</div>'}
+    `;
+    return;
+  }
+
+  if(activeCommTab==='manage'){
+    if(!(isCreator||isCommMod)){ body.innerHTML=`<div class="empty-state">Not authorized.</div>`; return; }
+    const db = loadDB();
+    body.innerHTML = `
+      <h5 style="font-size:12.5px; text-transform:uppercase; color:var(--ink-faint); margin-bottom:10px;">📌 Post an Announcement</h5>
+      <div style="display:flex; gap:8px; margin-bottom:20px;">
+        <input class="input-field" id="newAnnouncement" placeholder="Write an announcement...">
+        <button class="btn btn-primary btn-sm" onclick="postAnnouncement('${c.id}')">Post</button>
+      </div>
+      <h5 style="font-size:12.5px; text-transform:uppercase; color:var(--ink-faint); margin-bottom:10px;">👥 Members (${c.members.length})</h5>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Member</th><th>Role</th><th>Actions</th></tr></thead><tbody>
+        ${c.members.map(mid=>{
+          const m = db.users[mid]; if(!m) return '';
+          const isModOfComm = c.mods.includes(mid);
+          return `<tr>
+            <td style="display:flex; align-items:center; gap:8px;">${avatarHTML(m,28)} ${escapeHTML(m.displayName)}</td>
+            <td>${badgesHTML(m) || '<span style="color:var(--ink-faint);">Member</span>'}</td>
+            <td>
+              ${isCreator ? (isModOfComm
+                ? `<button class="btn btn-ghost btn-sm" onclick="toggleCommMod('${c.id}','${mid}',false)">Remove Mod</button>`
+                : `<button class="btn btn-secondary btn-sm" onclick="toggleCommMod('${c.id}','${mid}',true)">Make Mod</button>`) : ''}
+              ${mid!==user.id ? `<button class="btn btn-ghost btn-sm" onclick="openReportModal('user','${mid}')">Report</button>` : ''}
+            </td>
+          </tr>`;
+        }).join('')}
+      </tbody></table></div>
+      <div style="margin-top:20px;">
+        <button class="btn btn-ghost btn-sm" onclick="openReportModal('community','${c.id}')">🚩 Report this community to Admin</button>
+      </div>
+    `;
+    return;
+  }
+
+  // CHAT TAB
+  if(!isMember){
+    body.innerHTML = `<div class="empty-state"><div style="font-size:36px;">🔒</div><p>Join this community to view and send messages.</p><button class="btn btn-primary" style="margin-top:12px;" onclick="joinCommunity('${c.id}')">+ Join Community</button></div>`;
+    return;
+  }
+
+  const db = loadDB();
+  const onlineMembers = c.members.slice(0, Math.max(1, Math.ceil(c.members.length*0.6)));
+
+  body.innerHTML = `
+    <div class="chat-shell">
+      <div class="chat-main">
+        ${c.pinned.length ? `<div class="pinned-strip">📌 ${escapeHTML(getMsgText(c.id, c.pinned[c.pinned.length-1]))}</div>` : ''}
+        <div class="chat-scroll" id="chatScroll"></div>
+        <div class="typing-indicator" id="typingIndicator"></div>
+        <div class="chat-input-bar">
+          <div id="replyPreviewWrap"></div>
+          <div class="chat-input-row">
+            <button class="icon-btn" onclick="triggerImageUpload()" title="Attach image">🖼️</button>
+            <input type="file" id="imgUploadInput" accept="image/*" class="hidden" onchange="handleImageAttach(event)">
+            <textarea id="chatInput" class="input-field" rows="1" placeholder="Message #${c.name}..." onkeydown="handleChatKeydown(event,'${c.id}')" oninput="autoGrow(this)"></textarea>
+            <button class="icon-btn" onclick="toggleEmojiPicker()" title="Add emoji">😊</button>
+            <button class="btn btn-primary btn-sm" onclick="sendMessage('${c.id}')">Send</button>
+          </div>
+          <div id="emojiPicker" class="hidden" style="display:none; gap:6px; padding:8px; background:var(--bg-soft); border-radius:10px; margin-top:6px; font-size:20px;">
+            ${['💜','😭','🔥','🎉','👏','😂','🥹','💯'].map(e=>`<span style="cursor:pointer;" onclick="insertEmoji('${e}')">${e}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+      <aside class="chat-side">
+        <div class="card sidebar-card">
+          <h5>🟢 Online (${onlineMembers.length})</h5>
+          ${onlineMembers.map(mid=>{ const m=db.users[mid]; if(!m) return ''; return `<div class="online-row"><span class="online-dot"></span>${avatarHTML(m,20)} <span style="cursor:pointer;" onclick="navigateTo('profile',{userId:'${m.id}'})">${escapeHTML(m.displayName)}</span></div>`; }).join('')}
+        </div>
+        <div class="card sidebar-card">
+          <h5>📋 Rules</h5>
+          ${c.rules.slice(0,3).map((r,i)=>`<div class="rule-item"><b>${i+1}.</b> ${escapeHTML(r)}</div>`).join('')}
+        </div>
+        <div class="card sidebar-card">
+          <h5>🛡️ Moderators</h5>
+          ${c.mods.length ? c.mods.map(mid=>{ const m=db.users[mid]; return m?`<div class="online-row">${avatarHTML(m,20)} ${escapeHTML(m.displayName)}</div>`:''; }).join('') : `<div style="font-size:12.5px; color:var(--ink-faint);">Admin-managed</div>`}
+        </div>
+      </aside>
+    </div>
+  `;
+  renderChatMessages(c.id);
+  chatPollInterval = setInterval(()=>renderChatMessages(c.id, true), 2500);
+}
+
+function getMsgText(commId, msgId){
+  const db = loadDB();
+  const m = (db.messages[commId]||[]).find(x=>x.id===msgId);
+  return m ? m.text : '';
+}
+function autoGrow(el){ el.style.height='auto'; el.style.height=Math.min(el.scrollHeight,120)+'px'; }
+function toggleEmojiPicker(){ const p=document.getElementById('emojiPicker'); const show = p.style.display==='none'||!p.style.display; p.style.display = show?'flex':'none'; }
+function insertEmoji(e){ const inp=document.getElementById('chatInput'); inp.value += e; inp.focus(); }
+function triggerImageUpload(){ document.getElementById('imgUploadInput').click(); }
+
+let pendingImageData = null;
+function handleImageAttach(event){
+  const file = event.target.files[0];
+  if(!file) return;
+  if(file.size > 2*1024*1024){ toast('Image must be under 2MB for this demo.', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = ()=>{ pendingImageData = reader.result; sendMessage(activeCommunityId); };
+  reader.readAsDataURL(file);
+}
+
+function handleChatKeydown(e, commId){
+  if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendMessage(commId); }
+}
+
+function setReplyTo(msgId){
+  replyingTo = msgId;
+  const db = loadDB();
+  const m = (db.messages[activeCommunityId]||[]).find(x=>x.id===msgId);
+  const author = db.users[m.userId];
+  document.getElementById('replyPreviewWrap').innerHTML = `
+    <div class="reply-preview">
+      <span>↩️ Replying to <b>${escapeHTML(author?.displayName||'user')}</b>: ${escapeHTML((m.text||'').slice(0,60))}</span>
+      <button class="btn btn-ghost btn-sm" onclick="cancelReply()">✕</button>
+    </div>`;
+  document.getElementById('chatInput')?.focus();
+}
+function cancelReply(){ replyingTo=null; const w=document.getElementById('replyPreviewWrap'); if(w) w.innerHTML=''; }
+
+function sendMessage(commId){
+  const user = currentUser();
+  const banCheck = isBannedOrMuted(user);
+  if(banCheck.blocked){
+    toast(banCheck.reason==='banned' ? 'Your account is banned.' : `You are muted until ${new Date(banCheck.until).toLocaleString()}.`, 'error');
+    return;
+  }
+  const nowTs = Date.now();
+  if(nowTs - lastMessageTs < MSG_COOLDOWN_MS){ toast('You are sending messages too fast — please slow down.', 'error'); return; }
+
+  const input = document.getElementById('chatInput');
+  const text = input ? input.value.trim() : '';
+  if(!text && !pendingImageData) return;
+
+  if(text && containsAbuse(text)){
+    const db = loadDB();
+    flagMessageForReview(db, commId, user.id, text);
+    saveDB(db);
+    toast('Your message was flagged by our automatic filter and sent for moderator review.', 'error');
+    if(input){ input.value=''; autoGrow(input); }
+    cancelReply();
+    pendingImageData = null;
+    return;
+  }
+
+  lastMessageTs = nowTs;
+  const db = loadDB();
+  const msg = {
+    id: uid('m'), communityId: commId, userId: user.id, text,
+    createdAt: nowISO(), editedAt:null, deleted:false,
+    replyTo: replyingTo, imageData: pendingImageData
+  };
+  db.messages[commId] = db.messages[commId] || [];
+  db.messages[commId].push(msg);
+
+  // mentions -> notifications
+  const mentionMatches = [...text.matchAll(/@(\w+)/g)].map(m=>m[1].toLowerCase());
+  if(mentionMatches.length){
+    Object.values(db.users).forEach(u=>{
+      if(mentionMatches.includes(u.username.toLowerCase()) && u.id!==user.id){
+        addNotification(db, u.id, 'mention', `${user.displayName} mentioned you in #${db.communities[commId].name}`, {communityId:commId, messageId:msg.id});
+      }
+    });
+  }
+  if(replyingTo){
+    const original = db.messages[commId].find(m=>m.id===replyingTo);
+    if(original && original.userId!==user.id){
+      addNotification(db, original.userId, 'reply', `${user.displayName} replied to your message`, {communityId:commId, messageId:msg.id});
+    }
+  }
+
+  saveDB(db);
+  input.value=''; autoGrow(input);
+  cancelReply();
+  pendingImageData = null;
+  renderChatMessages(commId);
+}
+
+function flagMessageForReview(db, commId, userId, text){
+  db.reports.push({
+    id: uid('r'), type:'auto-flag', reportedUserId:userId, reporterId:'system',
+    reason:'Automatic filter — possible abusive language', content:text,
+    communityId:commId, createdAt: nowISO(), status:'pending'
+  });
+}
+
+function renderChatMessages(commId, isPoll=false){
+  const scroll = document.getElementById('chatScroll');
+  if(!scroll) return;
+  const wasAtBottom = scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight < 60;
+  const db = loadDB();
+  const user = currentUser();
+  const msgs = (db.messages[commId]||[]).filter(m=>!m.deleted);
+  const c = db.communities[commId];
+
+  scroll.innerHTML = msgs.map(m=>{
+    const author = db.users[m.userId];
+    if(!author) return '';
+    const isMine = m.userId === user.id;
+    const canModerate = isModerator(user) || c.creatorId===user.id || c.mods.includes(user.id);
+    const reactions = db.reactions[m.id] || {};
+    const reactionEntries = Object.entries(reactions).filter(([e,users])=>users.length>0);
+    const replyRef = m.replyTo ? msgs.find(x=>x.id===m.replyTo) : null;
+    const replyAuthor = replyRef ? db.users[replyRef.userId] : null;
+
+    return `
+    <div class="msg-row fade-up" data-msgid="${m.id}">
+      ${avatarHTML(author, 34)}
+      <div class="msg-content">
+        <div class="msg-head">
+          <span class="msg-name">${escapeHTML(author.displayName)}</span>
+          ${badgesHTML(author)}
+          <span class="msg-time">${formatTime(m.createdAt)}</span>
+          ${m.editedAt ? '<span class="msg-edited">(edited)</span>' : ''}
+        </div>
+        ${replyRef ? `<div class="msg-reply-ref">↩️ <b>${escapeHTML(replyAuthor?.displayName||'user')}</b>: ${escapeHTML((replyRef.text||'').slice(0,50))}</div>` : ''}
+        <div class="msg-text">${linkifyMentions(escapeHTML(m.text))}</div>
+        ${m.imageData ? `<img class="msg-img" src="${m.imageData}" alt="shared image">` : ''}
+        ${reactionEntries.length ? `<div class="msg-reactions">${reactionEntries.map(([e,users])=>`<span class="reaction-chip ${users.includes(user.id)?'mine':''}" onclick="toggleReaction('${m.id}','${e}','${commId}')">${e} ${users.length}</span>`).join('')}</div>` : ''}
+      </div>
+      <div class="msg-actions">
+        <button onclick="toggleReaction('${m.id}','💜','${commId}')" title="React">💜</button>
+        <button onclick="setReplyTo('${m.id}')" title="Reply">↩️</button>
+        <button onclick="copyMessage('${m.id}')" title="Copy">📋</button>
+        ${isMine ? `<button onclick="editMessage('${m.id}','${commId}')" title="Edit">✏️</button>` : ''}
+        ${(isMine||canModerate) ? `<button onclick="deleteMessage('${m.id}','${commId}')" title="Delete">🗑️</button>` : ''}
+        ${!isMine ? `<button onclick="openReportModal('message','${m.id}','${commId}')" title="Report">🚩</button>` : ''}
+        ${canModerate ? `<button onclick="pinMessage('${commId}','${m.id}')" title="Pin">📌</button>` : ''}
+      </div>
+    </div>`;
+  }).join('') || `<div class="empty-state" style="padding:30px;"><p>No messages yet — say hi! 💜</p></div>`;
+
+  if(!isPoll || wasAtBottom) scroll.scrollTop = scroll.scrollHeight;
+}
+
+function linkifyMentions(text){ return text.replace(/@(\w+)/g, '<span class="mention">@$1</span>'); }
+function formatTime(iso){
+  const d = new Date(iso); const now = new Date();
+  const sameDay = d.toDateString()===now.toDateString();
+  return sameDay ? d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : d.toLocaleDateString([], {month:'short', day:'numeric'}) + ' ' + d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+}
+
+function toggleReaction(msgId, emoji, commId){
+  const db = loadDB(); const user = currentUser();
+  db.reactions[msgId] = db.reactions[msgId] || {};
+  db.reactions[msgId][emoji] = db.reactions[msgId][emoji] || [];
+  const arr = db.reactions[msgId][emoji];
+  const idx = arr.indexOf(user.id);
+  if(idx>-1) arr.splice(idx,1); else {
+    arr.push(user.id);
+    const msg = (db.messages[commId]||[]).find(m=>m.id===msgId);
+    if(msg && msg.userId!==user.id) addNotification(db, msg.userId, 'reaction', `${user.displayName} reacted ${emoji} to your message`, {communityId:commId});
+  }
+  saveDB(db);
+  renderChatMessages(commId);
+}
+
+function copyMessage(msgId){
+  const db = loadDB();
+  let text = '';
+  for(const arr of Object.values(db.messages)){ const m = arr.find(x=>x.id===msgId); if(m){ text=m.text; break; } }
+  navigator.clipboard?.writeText(text).then(()=>toast('Message copied.', 'success')).catch(()=>toast('Could not copy.', 'error'));
+}
+
+function editMessage(msgId, commId){
+  const db = loadDB();
+  const m = (db.messages[commId]||[]).find(x=>x.id===msgId);
+  if(!m) return;
+  showModal(`
+    <h3 style="margin-bottom:12px;">Edit Message</h3>
+    <textarea class="input-field" id="editMsgText" rows="4">${escapeHTML(m.text)}</textarea>
+    <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="saveEditedMessage('${msgId}','${commId}')">Save Changes</button>
+  `);
+}
+function saveEditedMessage(msgId, commId){
+  const newText = document.getElementById('editMsgText').value.trim();
+  if(!newText){ toast('Message cannot be empty.', 'error'); return; }
+  const db = loadDB();
+  const m = (db.messages[commId]||[]).find(x=>x.id===msgId);
+  const user = currentUser();
+  if(m.userId !== user.id){ toast('You can only edit your own messages.', 'error'); closeModal(); return; }
+  m.text = newText; m.editedAt = nowISO();
+  saveDB(db); closeModal(); renderChatMessages(commId);
+}
+
+function deleteMessage(msgId, commId){
+  const db = loadDB(); const user = currentUser();
+  const m = (db.messages[commId]||[]).find(x=>x.id===msgId);
+  if(!m) return;
+  const c = db.communities[commId];
+  const canModerate = isModerator(user) || c.creatorId===user.id || c.mods.includes(user.id);
+  if(m.userId!==user.id && !canModerate){ toast('Not authorized.', 'error'); return; }
+  m.deleted = true;
+  saveDB(db);
+  renderChatMessages(commId);
+  toast('Message deleted.', 'success');
+}
+
+function pinMessage(commId, msgId){
+  const db = loadDB(); const user = currentUser();
+  const c = db.communities[commId];
+  const canModerate = isModerator(user) || c.creatorId===user.id || c.mods.includes(user.id);
+  if(!canModerate){ toast('Not authorized.', 'error'); return; }
+  c.pinned.push(msgId);
+  saveDB(db);
+  toast('Message pinned.', 'success');
+  navigateTo('community',{communityId:commId});
+}
+
+function postAnnouncement(commId){
+  const text = document.getElementById('newAnnouncement').value.trim();
+  if(!text) return;
+  const db = loadDB();
+  db.communities[commId].announcements.unshift(text);
+  db.communities[commId].members.forEach(mid=>{
+    if(mid!==currentUser().id) addNotification(db, mid, 'announcement', `📣 ${db.communities[commId].name}: ${text}`, {communityId:commId});
+  });
+  saveDB(db);
+  toast('Announcement posted.', 'success');
+  navigateTo('community',{communityId:commId});
+}
+
+function toggleCommMod(commId, userId, add){
+  const db = loadDB(); const c = db.communities[commId];
+  if(add){ if(!c.mods.includes(userId)) c.mods.push(userId); }
+  else { c.mods = c.mods.filter(id=>id!==userId); }
+  saveDB(db);
+  toast(add?'Assigned as community moderator.':'Removed as moderator.', 'success');
+  navigateTo('community',{communityId:commId});
+}
+
+function joinCommunity(commId){
+  const db = loadDB(); const user = currentUser();
+  const c = db.communities[commId];
+  if(!c.members.includes(user.id)) c.members.push(user.id);
+  saveDB(db);
+  toast(`Joined ${c.name}! 💜`, 'success');
+  navigateTo('community',{communityId:commId});
+}
+function leaveCommunity(commId){
+  const db = loadDB(); const user = currentUser();
+  const c = db.communities[commId];
+  if(c.creatorId===user.id){ toast('As the creator, transfer or contact Admin before leaving.', 'error'); return; }
+  c.members = c.members.filter(id=>id!==user.id);
+  saveDB(db);
+  toast(`Left ${c.name}.`, 'info');
+  navigateTo('explore');
+}
+
+/* ======================================================================
+   REPORT SYSTEM
+====================================================================== */
+const REPORT_REASONS = ['Harassment','Hate','Spam','Inappropriate content','Impersonation','Community rule violation','Other'];
+function openReportModal(type, targetId, communityId=null){
+  showModal(`
+    <h3 style="margin-bottom:12px;">🚩 Report ${type==='user'?'User':type==='message'?'Message':'Community'}</h3>
+    <div class="field-group">
+      <label class="field-label">Reason</label>
+      <select class="input-field" id="reportReason">${REPORT_REASONS.map(r=>`<option>${r}</option>`).join('')}</select>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Additional details (optional)</label>
+      <textarea class="input-field" id="reportDetails" rows="3" placeholder="Tell us more..."></textarea>
+    </div>
+    <button class="btn btn-danger btn-block" onclick="submitReport('${type}','${targetId}',${communityId?`'${communityId}'`:null})">Submit Report</button>
+  `);
+}
+function submitReport(type, targetId, communityId){
+  const db = loadDB(); const user = currentUser();
+  const reason = document.getElementById('reportReason').value;
+  const details = document.getElementById('reportDetails').value.trim();
+
+  let reportedUserId = null, content = null;
+  if(type==='user'){ reportedUserId = targetId; }
+  if(type==='message'){
+    const m = (db.messages[communityId]||[]).find(x=>x.id===targetId);
+    if(m){ reportedUserId = m.userId; content = m.text; }
+  }
+  if(type==='community'){ const c = db.communities[targetId]; reportedUserId = c?.creatorId; content = `Community report: ${c?.name}`; }
+
+  db.reports.push({
+    id: uid('r'), type, reportedUserId, reporterId: user.id,
+    reason: reason + (details?` — ${details}`:''), content, communityId: communityId||null,
+    createdAt: nowISO(), status:'pending'
+  });
+  saveDB(db);
+  closeModal();
+  toast('Report submitted. Our moderators will review it.', 'success');
+}
+
+function blockUser(targetUserId){
+  const db = loadDB(); const user = currentUser();
+  user.blockedUsers = user.blockedUsers || [];
+  if(!user.blockedUsers.includes(targetUserId)) user.blockedUsers.push(targetUserId);
+  db.users[user.id] = user;
+  saveDB(db);
+  toast('User blocked. You will no longer see their messages.', 'success');
+}
+
+/* ======================================================================
+   NOTIFICATIONS
+====================================================================== */
+function addNotification(db, userId, type, text, meta={}){
+  db.notifications[userId] = db.notifications[userId] || [];
+  db.notifications[userId].unshift({ id: uid('n'), type, text, meta, createdAt: nowISO(), read:false });
+}
+function countUnreadNotifications(userId){
+  const db = loadDB();
+  return (db.notifications[userId]||[]).filter(n=>!n.read).length;
+}
+function renderNotifications(){
+  const db = loadDB(); const user = currentUser();
+  const notifs = db.notifications[user.id] || [];
+  const icons = {mention:'💬', reply:'↩️', reaction:'💜', announcement:'📣', warning:'⚠️', platform:'📢'};
+
+  document.getElementById('pageContent').innerHTML = `
+    <div class="section-head" style="margin-top:0;">
+      <h3>Notifications</h3>
+      ${notifs.length ? `<button class="btn btn-ghost btn-sm" onclick="markAllRead()">Mark all as read</button>` : ''}
+    </div>
+    <div class="card" style="padding:8px;">
+      ${notifs.length ? notifs.map(n=>`
+        <div class="notif-item ${n.read?'':'unread'}" onclick="openNotification('${n.id}')">
+          <div class="ico-badge" style="background:var(--bg-soft);">${icons[n.type]||'🔔'}</div>
+          <div style="flex:1;">
+            <div style="font-size:13.5px;">${escapeHTML(n.text)}</div>
+            <div style="font-size:11.5px; color:var(--ink-faint); margin-top:2px;">${formatTime(n.createdAt)}</div>
+          </div>
+        </div>
+      `).join('') : `<div class="empty-state"><div style="font-size:36px;">🔔</div><p>No notifications yet.</p></div>`}
+    </div>
+  `;
+}
+function openNotification(nid){
+  const db = loadDB(); const user = currentUser();
+  const n = (db.notifications[user.id]||[]).find(x=>x.id===nid);
+  if(!n) return;
+  n.read = true; saveDB(db);
+  if(n.meta?.communityId) navigateTo('community',{communityId:n.meta.communityId});
+  else renderNotifications();
+  renderNav();
+}
+function markAllRead(){
+  const db = loadDB(); const user = currentUser();
+  (db.notifications[user.id]||[]).forEach(n=>n.read=true);
+  saveDB(db); renderNotifications(); renderNav();
+}
+
+/* ======================================================================
+   PROFILE
+====================================================================== */
+function renderProfile(userId){
+  const db = loadDB(); const viewer = currentUser();
+  const user = db.users[userId] || viewer;
+  const isSelf = user.id === viewer.id;
+  const joinedCommunities = Object.values(db.communities).filter(c=>c.members.includes(user.id));
+  const createdCommunities = Object.values(db.communities).filter(c=>c.creatorId===user.id);
+  const msgCount = Object.values(db.messages).reduce((s,arr)=>s+arr.filter(m=>m.userId===user.id && !m.deleted).length,0);
+
+  document.getElementById('pageContent').innerHTML = `
+    <div class="profile-cover fade-up" style="background:linear-gradient(120deg,${user.avatarColor},${user.avatarColor}99);">
+      <div class="profile-avatar-lg avatar" style="background:var(--bg-elev); color:${user.avatarColor}; font-size:32px;">${(user.displayName||'?').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase()}</div>
+    </div>
+    <div class="profile-head-row">
+      <div>
+        <h2 style="font-size:22px;">${escapeHTML(user.displayName)}</h2>
+        <div style="color:var(--ink-faint); font-size:13.5px;">@${escapeHTML(user.username)}</div>
+        <div class="badge-row">${badgesHTML(user)}</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        ${isSelf ? `<button class="btn btn-secondary btn-sm" onclick="openEditProfile()">Edit Profile</button>`
+          : `<button class="btn btn-ghost btn-sm" onclick="openReportModal('user','${user.id}')">🚩 Report</button>
+             <button class="btn btn-secondary btn-sm" onclick="blockUser('${user.id}')">🚫 Block</button>`}
+      </div>
+    </div>
+    <p style="margin-top:14px; font-size:14px; color:var(--ink-soft); line-height:1.6;">${escapeHTML(user.bio) || '<span style="color:var(--ink-faint);">No bio yet.</span>'}</p>
+    <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:12px; font-size:13px; color:var(--ink-faint);">
+      ${user.country ? `<span>📍 ${escapeHTML(user.country)}</span>` : ''}
+      ${user.bias ? `<span>💜 Bias: ${escapeHTML(user.bias)}</span>` : ''}
+      <span>🗓️ Joined ${new Date(user.joinDate).toLocaleDateString([], {month:'long', year:'numeric'})}</span>
+    </div>
+    <div class="profile-stats">
+      <div class="profile-stat"><b>${joinedCommunities.length}</b><span>Communities</span></div>
+      <div class="profile-stat"><b>${msgCount}</b><span>Messages</span></div>
+      ${createdCommunities.length ? `<div class="profile-stat"><b>${createdCommunities.length}</b><span>Created</span></div>` : ''}
+    </div>
+
+    <div class="section-head"><h3>Communities</h3></div>
+    <div class="grid-communities">${joinedCommunities.map(c=>communityCardHTML(c, db)).join('') || '<div style="color:var(--ink-faint); font-size:13px;">No communities joined yet.</div>'}</div>
+  `;
+}
+
+function openEditProfile(){
+  const user = currentUser();
+  showModal(`
+    <h3 style="margin-bottom:14px;">Edit Profile</h3>
+    <div class="field-group"><label class="field-label">Display Name</label><input class="input-field" id="epName" value="${escapeHTML(user.displayName)}" maxlength="30"></div>
+    <div class="field-group"><label class="field-label">Bio</label><textarea class="input-field" id="epBio" rows="3" maxlength="150">${escapeHTML(user.bio)}</textarea></div>
+    <div class="field-group"><label class="field-label">Country/Region</label><input class="input-field" id="epCountry" value="${escapeHTML(user.country)}"></div>
+    <div class="field-group"><label class="field-label">BTS Bias</label>
+      <select class="input-field" id="epBias">
+        ${['','RM','Jin','Suga','J-Hope','Jimin','V','Jungkook','All 7'].map(b=>`<option ${user.bias===b?'selected':''}>${b}</option>`).join('')}
+      </select>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="saveProfile()">Save Changes</button>
+  `);
+}
+function saveProfile(){
+  const db = loadDB(); const user = currentUser();
+  user.displayName = document.getElementById('epName').value.trim() || user.displayName;
+  user.bio = document.getElementById('epBio').value.trim();
+  user.country = document.getElementById('epCountry').value.trim();
+  user.bias = document.getElementById('epBias').value;
+  db.users[user.id] = user;
+  saveDB(db);
+  closeModal();
+  toast('Profile updated!', 'success');
+  navigateTo('profile',{userId:user.id});
+}
+
+/* ======================================================================
+   SETTINGS
+====================================================================== */
+function renderSettings(){
+  const user = currentUser();
+  const theme = localStorage.getItem('army_theme') || 'light';
+  document.getElementById('pageContent').innerHTML = `
+    <div class="card" style="padding:20px; max-width:560px;">
+      <h3 style="margin-bottom:6px;">Appearance</h3>
+      <div class="setting-row">
+        <div class="setting-row-info"><b>Dark Mode</b><span>Switch between light and dark themes</span></div>
+        <label class="switch"><input type="checkbox" ${theme==='dark'?'checked':''} onchange="toggleTheme()"><span class="switch-track"></span></label>
+      </div>
+    </div>
+
+    <div class="card" style="padding:20px; max-width:560px; margin-top:18px;">
+      <h3 style="margin-bottom:6px;">Account</h3>
+      <div class="setting-row">
+        <div class="setting-row-info"><b>Email</b><span>${escapeHTML(user.email)}</span></div>
+        <span class="badge ${user.emailVerified?'badge-verified':''}" style="${user.emailVerified?'':'background:var(--danger-bg); color:var(--danger);'}">${user.emailVerified?'✔ Verified':'Unverified'}</span>
+      </div>
+      <div class="setting-row">
+        <div class="setting-row-info"><b>Password</b><span>Change your account password</span></div>
+        <button class="btn btn-secondary btn-sm" onclick="openForgotPassword()">Change</button>
+      </div>
+      <div class="setting-row">
+        <div class="setting-row-info"><b>Username</b><span>@${escapeHTML(user.username)}</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:20px; max-width:560px; margin-top:18px;">
+      <h3 style="margin-bottom:6px;">Privacy & Safety</h3>
+      <div class="setting-row">
+        <div class="setting-row-info"><b>Blocked Users</b><span>${(user.blockedUsers||[]).length} blocked</span></div>
+      </div>
+    </div>
+
+    <button class="btn btn-danger" style="margin-top:20px;" onclick="logout()">Log Out</button>
+  `;
+}
+
+function toggleTheme(){
+  const isDark = document.documentElement.classList.toggle('dark');
+  localStorage.setItem('army_theme', isDark?'dark':'light');
+}
+function applyTheme(){
+  const theme = localStorage.getItem('army_theme') || 'light';
+  document.documentElement.classList.toggle('dark', theme==='dark');
+}
+
+/* ======================================================================
+   ADMIN DASHBOARD  (all actions re-verify isAdmin() before executing)
+====================================================================== */
+let adminTab = 'overview';
+function renderAdmin(){
+  const user = currentUser();
+  if(!isAdmin(user)){ toast('Access denied — Admins only.', 'error'); navigateTo('home'); return; } // hard gate
+
+  document.getElementById('pageContent').innerHTML = `
+    <div class="admin-shell">
+      <nav>
+        ${[
+          ['overview','📊 Overview'],['users','👤 Users'],['creators','⭐ Featured Creators'],
+          ['communities','👥 Communities'],['reports','🚩 Reports'],['actions','📜 Action Log']
+        ].map(([k,l])=>`<a class="admin-nav-item ${adminTab===k?'active':''}" onclick="setAdminTab('${k}')">${l}</a>`).join('')}
+      </nav>
+      <div id="adminBody"></div>
+    </div>
+  `;
+  renderAdminBody();
+}
+function setAdminTab(t){ adminTab=t; renderAdminBody(); }
+
+function renderAdminBody(){
+  const user = currentUser();
+  if(!isAdmin(user)) return; // re-check
+  const db = loadDB();
+  const body = document.getElementById('adminBody');
+
+  if(adminTab==='overview'){
+    const totalUsers = Object.keys(db.users).length;
+    const totalComms = Object.keys(db.communities).length;
+    const totalMsgs = Object.values(db.messages).reduce((s,a)=>s+a.length,0);
+    const totalReports = db.reports.length;
+    const bannedUsers = Object.values(db.users).filter(u=>u.status==='banned').length;
+    const activeUsers = Object.values(db.users).filter(u=>u.status==='active').length;
+    body.innerHTML = `
+      <h3 style="margin-bottom:14px;">Platform Overview</h3>
+      <div class="stat-grid">
+        <div class="card stat-box"><b>${totalUsers}</b><span>Total Users</span></div>
+        <div class="card stat-box"><b>${activeUsers}</b><span>Active Users</span></div>
+        <div class="card stat-box"><b>${totalComms}</b><span>Communities</span></div>
+        <div class="card stat-box"><b>${totalMsgs}</b><span>Total Messages</span></div>
+        <div class="card stat-box"><b>${totalReports}</b><span>Reports Filed</span></div>
+        <div class="card stat-box"><b>${bannedUsers}</b><span>Banned Users</span></div>
+      </div>
+      <div class="card" style="padding:16px;">
+        <h5 style="font-size:12.5px; text-transform:uppercase; color:var(--ink-faint); margin-bottom:10px;">Recently Active Communities</h5>
+        ${Object.values(db.communities).sort((a,b)=>(db.messages[b.id]||[]).length-(db.messages[a.id]||[]).length).slice(0,5).map(c=>`
+          <div class="list-row"><span style="font-size:18px;">${c.icon}</span><div style="flex:1;">${escapeHTML(c.name)}</div><span style="color:var(--ink-faint); font-size:12.5px;">${(db.messages[c.id]||[]).length} msgs</span></div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  else if(adminTab==='users'){
+    body.innerHTML = `
+      <h3 style="margin-bottom:14px;">User Management</h3>
+      <input class="input-field" placeholder="Search users by name, username, or email..." id="adminUserSearch" style="margin-bottom:14px; max-width:400px;" oninput="renderAdminUserTable()">
+      <div class="table-wrap"><table class="data-table" id="adminUserTable"></table></div>
+    `;
+    renderAdminUserTable();
+  }
+
+  else if(adminTab==='creators'){
+    const creators = Object.values(db.users).filter(u=>u.featuredCreator && u.role!=='admin');
+    body.innerHTML = `
+      <h3 style="margin-bottom:6px;">Featured Community Creator Management</h3>
+      <p style="color:var(--ink-soft); font-size:13.5px; margin-bottom:16px;">Only Admin-selected members can create communities. Grant this permission manually below.</p>
+      <div style="display:flex; gap:8px; margin-bottom:20px;">
+        <input class="input-field" id="grantCreatorSearch" placeholder="Search a user by username to grant permission...">
+        <button class="btn btn-primary btn-sm" onclick="searchAndGrantCreator()">Search</button>
+      </div>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Creator</th><th>Communities Created</th><th>Since</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${creators.map(u=>{
+            const created = Object.values(db.communities).filter(c=>c.creatorId===u.id);
+            return `<tr>
+              <td style="display:flex; align-items:center; gap:8px;">${avatarHTML(u,28)} ${escapeHTML(u.displayName)} <span style="color:var(--ink-faint);">@${escapeHTML(u.username)}</span></td>
+              <td>${created.length} — ${created.map(c=>escapeHTML(c.name)).join(', ')||'—'}</td>
+              <td>${u.joinDate}</td>
+              <td><button class="btn btn-danger btn-sm" onclick="removeFeaturedCreator('${u.id}')">Remove Permission</button></td>
+            </tr>`;
+          }).join('') || `<tr><td colspan="4" style="text-align:center; color:var(--ink-faint);">No Featured Community Creators yet.</td></tr>`}
+        </tbody>
+      </table></div>
+    `;
+  }
+
+  else if(adminTab==='communities'){
+    body.innerHTML = `
+      <h3 style="margin-bottom:14px;">Community Management</h3>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Community</th><th>Category</th><th>Creator</th><th>Members</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${Object.values(db.communities).map(c=>{
+            const creator = db.users[c.creatorId];
+            return `<tr>
+              <td style="display:flex; align-items:center; gap:8px;"><span style="font-size:18px;">${c.icon}</span> ${escapeHTML(c.name)}</td>
+              <td>${escapeHTML(c.category)}</td>
+              <td>${escapeHTML(creator?.displayName||'—')}</td>
+              <td>${c.members.length}</td>
+              <td>
+                <button class="btn btn-ghost btn-sm" onclick="navigateTo('community',{communityId:'${c.id}'})">View</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteCommunity('${c.id}')">Delete</button>
+              </td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table></div>
+    `;
+  }
+
+  else if(adminTab==='reports'){
+    const filter = adminReportFilter || 'all';
+    let reports = [...db.reports].reverse();
+    if(filter==='pending') reports = reports.filter(r=>r.status==='pending');
+    if(filter==='resolved') reports = reports.filter(r=>r.status!=='pending');
+    body.innerHTML = `
+      <h3 style="margin-bottom:14px;">Reports</h3>
+      <div class="pill-tabs" style="margin-bottom:16px;">
+        ${['all','pending','resolved'].map(f=>`<button class="pill-tab ${filter===f?'active':''}" onclick="setAdminReportFilter('${f}')">${f[0].toUpperCase()+f.slice(1)}</button>`).join('')}
+      </div>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Reported</th><th>Reporter</th><th>Reason</th><th>Content</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${reports.map(r=>{
+            const reportedUser = db.users[r.reportedUserId];
+            const reporter = r.reporterId==='system' ? {displayName:'⚙️ Auto-filter'} : db.users[r.reporterId];
+            return `<tr>
+              <td>${reportedUser?escapeHTML(reportedUser.displayName):'—'}</td>
+              <td>${reporter?escapeHTML(reporter.displayName):'—'}</td>
+              <td>${escapeHTML(r.reason)}</td>
+              <td style="max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${r.content?escapeHTML(r.content):'—'}</td>
+              <td><span class="status-pill status-${r.status==='pending'?'pending':'resolved'}">${r.status}</span></td>
+              <td>
+                ${r.status==='pending' ? `
+                  <button class="btn btn-ghost btn-sm" onclick="resolveReport('${r.id}','dismissed')">Dismiss</button>
+                  <button class="btn btn-secondary btn-sm" onclick="warnFromReport('${r.id}')">Warn</button>
+                  <button class="btn btn-danger btn-sm" onclick="muteFromReport('${r.id}')">Mute</button>
+                  <button class="btn btn-danger btn-sm" onclick="banFromReport('${r.id}')">Ban</button>
+                ` : `<span style="color:var(--ink-faint); font-size:12px;">Handled</span>`}
+              </td>
+            </tr>`;
+          }).join('') || `<tr><td colspan="6" style="text-align:center; color:var(--ink-faint);">No reports.</td></tr>`}
+        </tbody>
+      </table></div>
+    `;
+  }
+
+  else if(adminTab==='actions'){
+    body.innerHTML = `
+      <h3 style="margin-bottom:14px;">Admin Action Log</h3>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Action</th><th>By</th><th>Details</th><th>Date</th></tr></thead>
+        <tbody>
+          ${[...db.adminActions].reverse().map(a=>`
+            <tr><td>${escapeHTML(a.action)}</td><td>${escapeHTML(db.users[a.byUserId]?.displayName||'Admin')}</td><td>${escapeHTML(a.details)}</td><td>${formatTime(a.at)}</td></tr>
+          `).join('') || `<tr><td colspan="4" style="text-align:center; color:var(--ink-faint);">No actions logged yet.</td></tr>`}
+        </tbody>
+      </table></div>
+    `;
+  }
+}
+
+let adminReportFilter = 'all';
+function setAdminReportFilter(f){ adminReportFilter=f; renderAdminBody(); }
+
+function renderAdminUserTable(){
+  const db = loadDB();
+  const q = (document.getElementById('adminUserSearch')?.value||'').toLowerCase();
+  let users = Object.values(db.users);
+  if(q) users = users.filter(u=>u.displayName.toLowerCase().includes(q)||u.username.toLowerCase().includes(q)||u.email.toLowerCase().includes(q));
+  const tableEl = document.getElementById('adminUserTable');
+  if(!tableEl) return;
+  tableEl.innerHTML = `
+    <thead><tr><th>User</th><th>Role/Badges</th><th>Status</th><th>Featured Creator</th><th>Actions</th></tr></thead>
+    <tbody>
+      ${users.map(u=>`
+        <tr>
+          <td style="display:flex; align-items:center; gap:8px;">${avatarHTML(u,28)}<div><div>${escapeHTML(u.displayName)}</div><div style="font-size:11.5px; color:var(--ink-faint);">@${escapeHTML(u.username)}</div></div></td>
+          <td>${badgesHTML(u)||'Member'}</td>
+          <td><span class="status-pill status-${u.status==='banned'?'banned':u.mutedUntil&&new Date(u.mutedUntil)>new Date()?'muted':'active'}">${u.status==='banned'?'Banned':(u.mutedUntil&&new Date(u.mutedUntil)>new Date())?'Muted':'Active'}</span></td>
+          <td>
+            <label class="switch"><input type="checkbox" ${u.featuredCreator?'checked':''} ${u.role==='admin'?'disabled':''} onchange="toggleFeaturedCreator('${u.id}', this.checked)"><span class="switch-track"></span></label>
+          </td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-ghost btn-sm" onclick="navigateTo('profile',{userId:'${u.id}'})">View</button>
+            ${u.role!=='admin' ? `
+            <button class="btn btn-secondary btn-sm" onclick="adminWarnUser('${u.id}')">Warn</button>
+            <button class="btn btn-secondary btn-sm" onclick="adminMuteUser('${u.id}')">Mute</button>
+            ${u.status==='banned'
+              ? `<button class="btn btn-secondary btn-sm" onclick="adminUnbanUser('${u.id}')">Unban</button>`
+              : `<button class="btn btn-danger btn-sm" onclick="adminBanUser('${u.id}')">Ban</button>`}
+            ` : ''}
+          </td>
+        </tr>
+      `).join('')}
+    </tbody>
+  `;
+}
+
+function logAdminAction(db, byUserId, action, details){
+  db.adminActions.push({ id: uid('aa'), byUserId, action, details, at: nowISO() });
+}
+
+function toggleFeaturedCreator(userId, granted){
+  const admin = currentUser();
+  if(!isAdmin(admin)){ toast('Access denied.', 'error'); return; } // hard re-check
+  const db = loadDB();
+  const target = db.users[userId];
+  target.featuredCreator = granted;
+  if(granted){
+    target.role = target.role==='moderator' ? target.role : 'featured_creator';
+    if(!target.badges.includes('featured_creator')) target.badges.push('featured_creator');
+    addNotification(db, userId, 'platform', '🎉 You have been granted Featured Community Creator permission by the Admin! You can now create your own community.');
+    logAdminAction(db, admin.id, 'Granted Featured Creator', `To ${target.displayName} (@${target.username})`);
+  } else {
+    if(target.role==='featured_creator') target.role='user';
+    target.badges = target.badges.filter(b=>b!=='featured_creator');
+    addNotification(db, userId, 'platform', 'Your Featured Community Creator permission has been removed by the Admin.');
+    logAdminAction(db, admin.id, 'Removed Featured Creator', `From ${target.displayName} (@${target.username})`);
+  }
+  saveDB(db);
+  toast(granted?'Featured Community Creator permission granted.':'Permission removed.', 'success');
+  renderAdminUserTable();
+}
+function removeFeaturedCreator(userId){ toggleFeaturedCreator(userId, false); renderAdminBody(); }
+
+function searchAndGrantCreator(){
+  const q = document.getElementById('grantCreatorSearch').value.trim().toLowerCase().replace(/^@/,'');
+  const db = loadDB();
+  const found = Object.values(db.users).find(u=>u.username.toLowerCase()===q);
+  if(!found){ toast('No user found with that username.', 'error'); return; }
+  if(found.featuredCreator){ toast(`${found.displayName} already has this permission.`, 'info'); return; }
+  toggleFeaturedCreator(found.id, true);
+  renderAdminBody();
+}
+
+function adminWarnUser(userId){
+  showModal(`
+    <h3 style="margin-bottom:12px;">⚠️ Issue Warning</h3>
+    <textarea class="input-field" id="warnReason" rows="3" placeholder="Reason for the warning..."></textarea>
+    <button class="btn btn-danger btn-block" style="margin-top:12px;" onclick="confirmWarn('${userId}')">Send Warning</button>
+  `);
+}
+function confirmWarn(userId){
+  const admin = currentUser(); if(!isAdmin(admin) && !isModerator(admin)) return;
+  const reason = document.getElementById('warnReason').value.trim() || 'Violation of community guidelines';
+  const db = loadDB();
+  db.users[userId].warnings.push({ reason, at: nowISO(), byUserId: admin.id });
+  addNotification(db, userId, 'warning', `⚠️ Admin warning: ${reason}`);
+  logAdminAction(db, admin.id, 'Warned user', `${db.users[userId].displayName} — ${reason}`);
+  saveDB(db); closeModal(); toast('Warning sent.', 'success'); renderAdminUserTable();
+}
+
+function adminMuteUser(userId){
+  showModal(`
+    <h3 style="margin-bottom:12px;">🔇 Mute User</h3>
+    <div class="field-group"><label class="field-label">Duration</label>
+      <select class="input-field" id="muteDuration"><option value="1">1 hour</option><option value="24">24 hours</option><option value="168">7 days</option></select>
+    </div>
+    <button class="btn btn-danger btn-block" onclick="confirmMute('${userId}')">Mute User</button>
+  `);
+}
+function confirmMute(userId){
+  const admin = currentUser(); if(!isAdmin(admin) && !isModerator(admin)) return;
+  const hours = parseInt(document.getElementById('muteDuration').value,10);
+  const db = loadDB();
+  const until = new Date(Date.now()+hours*3600*1000).toISOString();
+  db.users[userId].mutedUntil = until;
+  addNotification(db, userId, 'warning', `🔇 You have been muted until ${new Date(until).toLocaleString()}.`);
+  logAdminAction(db, admin.id, 'Muted user', `${db.users[userId].displayName} for ${hours}h`);
+  saveDB(db); closeModal(); toast('User muted.', 'success'); renderAdminUserTable();
+}
+
+function adminBanUser(userId){
+  showModal(`
+    <h3 style="margin-bottom:12px;">🚫 Ban User</h3>
+    <p style="color:var(--ink-soft); font-size:13.5px; margin-bottom:12px;">This will permanently prevent the user from accessing the platform.</p>
+    <textarea class="input-field" id="banReason" rows="3" placeholder="Internal admin note (reason for ban)..."></textarea>
+    <button class="btn btn-danger btn-block" style="margin-top:12px;" onclick="confirmBan('${userId}')">Confirm Ban</button>
+  `);
+}
+function confirmBan(userId){
+  const admin = currentUser(); if(!isAdmin(admin)) return;
+  const reason = document.getElementById('banReason').value.trim() || 'Repeated violations';
+  const db = loadDB();
+  db.users[userId].status = 'banned';
+  db.users[userId].bannedAt = nowISO();
+  db.users[userId].adminNotes.push({ note:`Banned: ${reason}`, at: nowISO(), byUserId: admin.id });
+  db.banHistory.push({ userId, reason, at: nowISO(), byUserId: admin.id });
+  logAdminAction(db, admin.id, 'Banned user', `${db.users[userId].displayName} — ${reason}`);
+  saveDB(db); closeModal(); toast('User banned.', 'success'); renderAdminUserTable();
+}
+function adminUnbanUser(userId){
+  const admin = currentUser(); if(!isAdmin(admin)) return;
+  const db = loadDB();
+  db.users[userId].status = 'active';
+  db.users[userId].bannedAt = null;
+  logAdminAction(db, admin.id, 'Unbanned user', db.users[userId].displayName);
+  saveDB(db); toast('User unbanned.', 'success'); renderAdminUserTable();
+}
+
+function deleteCommunity(commId){
+  const admin = currentUser(); if(!isAdmin(admin)){ toast('Access denied.', 'error'); return; }
+  const db = loadDB();
+  const name = db.communities[commId]?.name;
+  if(!confirm(`Delete "${name}"? This cannot be undone.`)) return;
+  delete db.communities[commId];
+  delete db.messages[commId];
+  logAdminAction(db, admin.id, 'Deleted community', name);
+  saveDB(db);
+  toast('Community deleted.', 'success');
+  renderAdminBody();
+}
+
+function resolveReport(reportId, status){
+  const admin = currentUser(); if(!isAdmin(admin) && !isModerator(admin)) return;
+  const db = loadDB();
+  const r = db.reports.find(x=>x.id===reportId);
+  r.status = status;
+  logAdminAction(db, admin.id, 'Resolved report', `${status} — ${r.reason}`);
+  saveDB(db); toast('Report updated.', 'success'); renderAdminBody();
+}
+function warnFromReport(reportId){ const db=loadDB(); const r=db.reports.find(x=>x.id===reportId); resolveReport(reportId,'resolved'); adminWarnUser(r.reportedUserId); }
+function muteFromReport(reportId){ const db=loadDB(); const r=db.reports.find(x=>x.id===reportId); resolveReport(reportId,'resolved'); adminMuteUser(r.reportedUserId); }
+function banFromReport(reportId){ const db=loadDB(); const r=db.reports.find(x=>x.id===reportId); resolveReport(reportId,'resolved'); adminBanUser(r.reportedUserId); }
+
+/* ======================================================================
+   INIT
+====================================================================== */
+(function init(){
+  loadDB(); // ensures seed exists
+  applyTheme();
+  const session = getSession();
+  if(session && currentUser()){
+    bootApp();
+  }
+  // cross-tab-ish sync: re-render chat if visible when storage changes from elsewhere
+  window.addEventListener('storage', ()=>{
+    if(currentRoute==='community' && activeCommunityId) renderChatMessages(activeCommunityId, true);
+  });
+})();
+</script>
+</body>
+</html>
